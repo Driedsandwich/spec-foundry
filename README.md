@@ -1,12 +1,12 @@
 # Spec Foundry
 
-One Markdown spec in; a small TypeScript CLI or HTTP API out. Four Mozaik agents plan, implement and test the project. A deterministic integrator builds it, runs tests and sends failures back for repair. One command runs the factory:
+One Markdown spec in; a small TypeScript CLI or HTTP API out. Five Mozaik agent roles plan, implement, test and arbitrate the project. A deterministic integrator builds it, runs tests and sends failures back for repair. One command runs the factory:
 
 ```sh
 npm run factory -- <spec.md> <new-output-folder>
 ```
 
-This is a minimal [Software Factory track](https://jigjoy.ai/tracks/software-factory) entry for developers turning a small, precise spec into an executable prototype. **The first real live run failed:** [runs/live-1](runs/live-1) built but passed **0/5** independent Sales Report practice tests. This revision reproduces that failure offline and tests the repair path. It has not been rerun against a live provider.
+This is a minimal [Software Factory track](https://jigjoy.ai/tracks/software-factory) entry for developers turning a small, precise spec into an executable prototype. Five recorded Haiku practice outputs passed **18/22 independent test cases**, but all five factory runs reported partial failure because generated acceptance tests remained failing. M3 adds spec-backed arbitration and targeted prompt guidance. **No new live generation or hidden-task result is claimed for this revision.**
 
 ## Quick start: no credentials
 
@@ -44,22 +44,33 @@ flowchart TD
   T --> F[(Shared artifacts and task status)]
   A --> F
   B --> F
-  F --> I[Deterministic integrator: build and frozen tests]
-  I -->|Failure diagnostics, bounded repair| C
+  F --> I[Deterministic integrator: build and tests]
+  I -->|Generated test failure| J[Arbiter agent: original spec and evidence]
+  J -->|Test contradicts spec| T
+  J -->|Code defect or unresolved failure| C
+  J -->|Record exact-name exclusions| I
+  I -->|Build failure: bounded parallel repair| C
   I -->|Pass or buildable partial result| O[Output project]
   P -.-> R[Loop observer and JSONL trace]
   T -.-> R
   A -.-> R
   B -.-> R
+  J -.-> R
 ```
 
 The planner extracts commands, flags, routes, ports, exit codes, formats and requirements into a validated contract. It also specifies whether a CLI reads stdin, files or neither, and supplies concrete argument vectors with scratch files and expected exit codes. CLI contracts require a successful example. Then the test writer and **both builders start independent `runLoop` calls without awaiting one another**. A `work.available` semantic event causes each participant's handler to claim its task synchronously from one shared `FactoryState`. Every loop gets a fresh `ModelContext`. Actual `model.answer` events, correlated by Mozaik's `loopId`, resolve tasks; `runLoop` returns `void` and is never mistaken for a completion promise.
 
 Agents share the contract, task statuses, artifacts, diagnostics and revision counter. Builders receive the same module boundary and current source snapshot. File ownership is enforced when artifacts are accepted. A CLI domain exports `validateArgs` and `execute`; an API domain exports `handle`. The other builder owns transport/process behavior in `main.ts`. `protocol.ts`, build configuration, dependencies and the test harness are fixed template files.
 
-The test writer receives only the original spec and general black-box harness instructions, with no planner interpretation or builder source. Before freezing its artifact, syntax and AST checks reject missing test registrations, skipped tests and unawaited `cli`/`api` helper calls. These mechanics failures return to the test writer with its own artifact and diagnostics; rejected candidates are preserved. Once accepted, assertions are frozen and checked by hash after integration. A separate immutable smoke suite exercises the planner's CLI invocations, leaving stdin open for file-only commands. Builders receive observed build/test failures and updated source snapshots on repair rounds; both repair loops run concurrently again because an import-site error can originate in the other module. The integrator is deterministic code represented by an observer participant, not an extra LLM. Default admission allows three simultaneous requests; a limit of one serializes requests even though loops overlap.
+The test writer initially receives only the original spec and general black-box harness instructions, with no planner interpretation or builder source. Syntax and AST checks reject missing registrations, skipped tests and unawaited helpers. Tests use unique literal names in top-level registrations so decisions can identify individual cases. Mechanics failures return to the test writer before integration; rejected artifacts are preserved. Accepted tests are protected by a hash during execution. A separate smoke suite exercises the planner's CLI invocations, leaving stdin open for file-only commands.
 
-Offline tests require both overlapping actual Mozaik loops and multiple active mock requests. They exercise behavioral/compiler errors, malformed JSON, provider retries, timeouts and budget exhaustion. Persistent compiler failures restore the last buildable source snapshot, with failed features explicitly incomplete. Exit **0** means generated tests passed; **1** means partial/failed/refused output; **2** means invalid CLI invocation. Existing non-empty output folders are refused.
+When generated checks fail, a separate **arbiter agent** sees the original spec, tests, source and diagnostics. It must classify every observed failing case as `test`, `code` or `uncertain`, with an exact spec quotation, reason and repair instruction. Missing, duplicate or fabricated evidence is rejected with bounded retries. A confirmed contradiction goes to the test writer; code defects and unresolved failures go to the two builders in parallel. The test writer receives its previous tests and spec-backed correction only, never builder source. Repairs can edit only the named top-level registrations; other tests, imports and fixtures must remain unchanged. Build failures go directly to builders.
+
+Confirmed contradictory cases are excluded by exact name immediately, including after the repair budget is exhausted. The integrator reruns all remaining checks; real code failures still block success. The original tests stay available, and `.factory/trace.jsonl` records each decision with agent/task/loop/model identity. `.factory/adjudications.json` and `result.json` list active exclusions. Generated `npm test` uses the same recorded exclusions. A successful test-writer correction removes its exclusion and runs the corrected case again. Contradictory planner examples can also be excluded with evidence. Nested suites and ambiguous names cannot be waived wholesale. An empty or entirely excluded suite is not proof of success.
+
+The integrator is deterministic code represented by an observer participant, not another LLM. Default admission allows three simultaneous requests; a limit of one serializes requests even though loops overlap. The arbiter is conditional, so successful first-pass runs still use four inference tasks.
+
+Offline tests require both overlapping actual Mozaik loops and multiple active mock requests. They exercise behavioral/compiler errors, malformed JSON, provider retries, timeouts and budget exhaustion. Persistent compiler failures restore the last buildable source snapshot, with failed features explicitly incomplete. Exit **0** means all active generated checks passed, possibly after explicit spec-backed exclusions; **1** means partial/failed/refused output; **2** means invalid CLI invocation. Existing non-empty output folders are refused.
 
 ## Live mode
 
@@ -90,7 +101,21 @@ npm run score -- 02 out/live-sales-2
 # Alternative model: FACTORY_MODEL=claude-sonnet-5-5
 ```
 
-The existing installed Anthropic mapper is used unchanged. Offline tests exercise all four actual task schemas and the SDK's request/response/error path with a local transport stub for both models. Schemas use basic object/array/string/integer types, required fields, enums and `additionalProperties: false`; numeric/string constraints are validated locally rather than sent as unsupported schema keywords. This checks serialization and parsing, not live API acceptance or model quality. Gemini HTTP 429 was reported for the rerun attempt; no successful Gemini rerun is claimed. Use Anthropic for the next live attempt and supply that model's current token rates.
+Use a model per role with the same provider, for example Haiku builders and Sonnet planning/arbitration:
+
+```sh
+export FACTORY_PROVIDER=anthropic FACTORY_MODEL=claude-haiku-4-5
+export FACTORY_PLANNER_MODEL=claude-sonnet-5-5
+export FACTORY_ARBITER_MODEL=claude-sonnet-5-5
+# Set current numeric prices for both selected models before running:
+# FACTORY_INPUT_USD_PER_MILLION / FACTORY_OUTPUT_USD_PER_MILLION (base)
+# FACTORY_PLANNER_INPUT_USD_PER_MILLION / FACTORY_PLANNER_OUTPUT_USD_PER_MILLION
+# FACTORY_ARBITER_INPUT_USD_PER_MILLION / FACTORY_ARBITER_OUTPUT_USD_PER_MILLION
+```
+
+Role prefixes are `PLANNER`, `ARBITER`, `TEST_WRITER`, `BUILDER_DOMAIN`, and `BUILDER_INTERFACE`. Each supports `_MODEL`, `_INPUT_USD_PER_MILLION`, and `_OUTPUT_USD_PER_MILLION`. A changed model requires both explicit role prices; otherwise the base settings are inherited. Every role shares the call/concurrency/RPM/USD limits. Admission reservations, usage accounting and trace rows use that task's model and rates. Mock mode ignores role overrides and stays offline.
+
+The existing installed Anthropic mapper is used unchanged. Offline tests exercise all five task schemas and the SDK's request/response/error path with a local transport stub for both models. Schemas use basic object/array/string/integer types, required fields, enums and `additionalProperties: false`; numeric/string constraints are validated locally rather than sent as unsupported schema keywords. This checks serialization and parsing, not live API acceptance or model quality. Gemini HTTP 429 was reported for the rerun attempt; no successful Gemini rerun is claimed. Use Anthropic for the next live attempt and supply that model's current token rates.
 
 | Control | Default | Meaning |
 | --- | --- | --- |
@@ -98,7 +123,7 @@ The existing installed Anthropic mapper is used unchanged. Offline tests exercis
 | `FACTORY_RPM` | 30 | Starts per rolling 60 seconds, including wrapper retries |
 | `FACTORY_MAX_CALLS` | 24 | Hard cap on wrapper-to-runner attempts |
 | `FACTORY_PROVIDER_RETRIES` | 1 | Additional retries for 429/5xx only |
-| `FACTORY_REPAIR_ROUNDS` | 2 | Additional builder rounds; also bounds planner/test-artifact retries |
+| `FACTORY_REPAIR_ROUNDS` | 2 | Additional repair rounds; also bounds planner/test-writer/arbiter retries |
 | `FACTORY_MAX_USD` | 2 | Admission stop based on spend estimates and reservations |
 | `FACTORY_INPUT_USD_PER_MILLION` | required live | Current input rate; no guessed prices |
 | `FACTORY_OUTPUT_USD_PER_MILLION` | required live | Current output rate |
@@ -134,9 +159,25 @@ FACTORY_MOCK_FAULT=behavior npm run factory -- docs/prep/practice/specs/01-numbe
 npm run trace -- out/recovery/.factory/trace.jsonl
 ```
 
-This injects an incorrect sum, which tests detect before a parallel repair. Other faults are `type`, `permanent`, `malformed` and `provider`. `permanent` intentionally ends with exit 1 and a buildable partial project. Mock repair answers are predetermined; detection, routing, builds and rollback are real.
+This injects an incorrect sum, which tests detect before a parallel repair. Other faults are `type`, `permanent`, `malformed`, `provider`, `test-contradiction` and `test-permanent`. The last two demonstrate test-writer repair and persistent spec-backed exclusions. `permanent` intentionally ends with exit 1 and a buildable partial project. Mock repair answers are predetermined; detection, routing, builds and rollback are real.
 
-Recorded evidence is included in [examples/mock-recovery.trace.jsonl](examples/mock-recovery.trace.jsonl). `npm run trace -- examples/mock-recovery.trace.jsonl` shows six tasks, four overlapping pairs and the failed-then-passing test commands. The recorded run repaired the defect in one round, with peak concurrency three.
+Historical pre-M3 mock evidence is included in [examples/mock-recovery.trace.jsonl](examples/mock-recovery.trace.jsonl). `npm run trace -- examples/mock-recovery.trace.jsonl` shows six tasks, four overlapping pairs and the failed-then-passing test commands. That older recording repaired the defect in one round, with peak concurrency three; current behavioral repair also adds an arbiter task.
+
+## Recorded Haiku practice results before M3
+
+These are existing live recordings using `claude-haiku-4-5`, not runs performed by M3. Cost is the trace estimate at the recorded rates; elapsed time is factory wall time. Independent practice counts are test cases, not complete-spec pass rates.
+
+| Spec | Recording | Independent passed / total | Factory result | Estimated USD | Seconds |
+| --- | --- | ---: | --- | ---: | ---: |
+| 02 Sales Report | [live-sales-2-haiku](runs/live-sales-2-haiku) | 5 / 5 | partial | 0.124435 | 119.603 |
+| 03 Config Merge | [live3-03-haiku](runs/live3-03-haiku) | 3 / 5 | partial | 0.284585 | 248.628 |
+| 04 Stock Ledger | [live3-04-haiku](runs/live3-04-haiku) | 4 / 5 | partial | 0.140914 | 96.423 |
+| 06 Task Pages | [live3-06-haiku](runs/live3-06-haiku) | 3 / 4 | partial | 0.190770 | 241.794 |
+| 07 Versioned KV | [live3-07-haiku](runs/live3-07-haiku) | 3 / 3 | partial | 0.126087 | 176.331 |
+
+Total: **18/22 cases; 2/5 complete practice suites**. All five generated acceptance suites remained failing after the old builder-only repair loop. This is not a hidden-task score. Original outputs and evidence remain unchanged.
+
+M3 replayed 03 and 04 in temporary copies, reproducing 3/5 and 4/5. The defects were prototype-key loss, an invented path restriction, and partial numeric-regexp matching that broke error precedence. The 06 HTTP replay was blocked by `listen EPERM`; running the same test bodies through a direct domain adapter reproduced 3/4, including wrong classification of valid JSON null/arrays. That adapter result does **not** validate HTTP transport. Reusable planner/builder/test-writer guidance now covers those distinctions, native whitespace/length semantics and atomic persistence. See [the practice analysis](docs/m3-practice-analysis.md) for evidence and additional probes. New-generation improvement remains unmeasured.
 
 ## Real live run 1: failed, preserved as evidence
 
@@ -180,11 +221,15 @@ For hidden tasks:
 npm run hidden -- path/to/unseen-spec.md
 ```
 
-This writes `hidden/unseen-spec/`, appends the invocation and outcome to root `HUMAN_STEPS.jsonl`, and retains the factory's per-output human-step log. It uses the same mode/provider environment variables; unseen specs need live mode. Existing output folders are refused, including empty ones. To rerun the same hidden spec, preserve the prior folder under a distinct archive name and log that human action before invoking again. The command does not push or submit. Review and push the generated files and `.factory` evidence yourself. Fix the factory between attempts and never hand-edit generated source. Generated outputs have their own lockfile and rebuild independently with `npm ci && npm test`.
+This writes `hidden/unseen-spec/`, prints and saves a README-ready `.factory/hidden-summary.md`, appends the invocation and outcome to root `HUMAN_STEPS.jsonl`, and retains the factory's per-output human-step log. The summary includes the final build and active generated checks, exclusions, task models/time/cost, total cost estimate and logged human/automation steps. Organizer test results remain explicitly unknown. Failure summaries retain missing/unknown evidence rather than inventing success. It uses the same mode/provider environment variables; unseen specs need live mode. Existing output folders are refused, including empty ones. To rerun the same hidden spec, preserve the prior folder under a distinct archive name and log that human action before invoking again. The command does not push or submit. Review and push the generated files and `.factory` evidence yourself. Fix the factory between attempts and never hand-edit generated source. Generated outputs have their own lockfile and rebuild independently with `npm ci && npm test`.
 
 ## Limitations
 
-The two-module split suits small programs. There is no arbitrary dependency installation, external-service provisioning, automatic submission or crash resume. Large specs may exceed context/output budgets. Self-written tests and planner examples can miss or misinterpret requirements; independent organizer tests establish hidden-task success. Artifact checks catch specific harness mistakes, not every possible test defect. Builder repair cannot weaken frozen tests. Successful live repair, Anthropic API acceptance, rate behavior and cost accuracy remain unverified. Full instruction isolation and execution sandboxing are outside this minimal version.
+The two-module split suits small programs. There is no arbitrary dependency installation, external-service provisioning, automatic submission or crash resume. Large specs may exceed context/output budgets. Self-written tests, planner examples and the arbiter can misinterpret requirements; exact quotation checks establish provenance, not semantic correctness. Independent organizer tests establish hidden-task success. Excluding a contradictory case reduces coverage until corrected; exclusions are never counted as passed original assertions. Artifact checks catch specific harness mistakes, not every possible test defect. Builders cannot edit tests. Live arbitration, mixed-model improvement, rate behavior and billing accuracy remain unverified; recorded Haiku generation is real. Full instruction isolation and execution sandboxing are outside this minimal version.
+
+## M3 offline validation
+
+`npm run build` passed. `npm test` ran **46 tests: 45 passed, 1 failed, 0 skipped**. The required HTTP mock integration test could not complete because loopback binding was denied (`listen EPERM`); it was not weakened or skipped. The eight arbitration regressions, role pricing/model tests, hidden-summary tests and saved CLI recording replay passed. No fresh live generation was performed.
 
 ## Scope of work
 

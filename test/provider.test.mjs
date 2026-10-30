@@ -30,7 +30,7 @@ test('registered Claude models preserve every task schema through the installed 
     const selected = liveModels({ ...base, model })[0];
     assert.equal(selected.specification.provider, 'anthropic');
     assert.equal(selected.specification.supportsStructuredOutput, true);
-    for (const role of ['planner', 'test-writer', 'builder-domain', 'builder-interface']) {
+    for (const role of ['planner', 'test-writer', 'builder-domain', 'builder-interface', 'arbiter']) {
       const request = input(model, role);
       const mapped = selected.endpoint.endpointMapper.toRequest(request);
       assert.equal(mapped.max_tokens, 321);

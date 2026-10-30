@@ -4,6 +4,7 @@ import { ModelMessageItem, SemanticEvent, TokenUsage, InputTokenDetails, OutputT
   type InferenceInput, type InferenceOutput, type InferenceRunner } from '@mozaik-ai/core';
 import { cliMain, httpMain } from './templates.js';
 import type { Contract, Task } from './types.js';
+import { failedTests } from './arbitration.js';
 
 export class MockRunner implements InferenceRunner {
   active = 0;
@@ -40,6 +41,13 @@ export class MockRunner implements InferenceRunner {
           formats: ['JSON; exact fields and error codes from spec', 'No extra stdout diagnostics'],
           requirements: [this.spec] };
         answer = contract;
+      } else if (task.role === 'arbiter') {
+        answer = { decisions: failedTests(task.prompt.split('DIAGNOSTICS:\n')[1] ?? '').map(testName => ({
+          testName, verdict: this.fault.startsWith('test-') ? 'test' : 'code',
+          specQuote: kind === 'cli' ? '{"count":4,"sum":4,"min":-2,"max":3}' : 'POST /convert',
+          reason: this.fault.startsWith('test-') ? 'Test expects sum 5; the spec example explicitly requires sum 4.' : 'The implementation disagrees with the specified result.',
+          repair: this.fault.startsWith('test-') ? 'Change only the incorrect expected sum from 5 to 4.' : 'Restore the arithmetic required by the spec.',
+        })) };
       } else {
         const path = task.role === 'test-writer' ? 'tests/acceptance.test.mjs' :
           task.role === 'builder-domain' ? 'src/domain.ts' : 'src/main.ts';
@@ -50,6 +58,9 @@ export class MockRunner implements InferenceRunner {
           if (this.fault === 'behavior' && task.round === 0) {
             content = kind === 'cli' ? content.replace('a + b, 0)', 'a + b, 1)') : content.replace('* 9 / 5 + 32', '* 9 / 5 + 31');
           }
+        }
+        if (task.role === 'test-writer' && (this.fault === 'test-permanent' || this.fault === 'test-contradiction' && task.round === 0)) {
+          content = content.replace('count:4,sum:4', 'count:4,sum:5');
         }
         answer = { files: [{ path, content }] };
       }

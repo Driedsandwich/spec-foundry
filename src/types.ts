@@ -1,7 +1,7 @@
 import { RuntimeState } from '@mozaik-ai/core';
 
 export type Kind = 'cli' | 'http';
-export type Role = 'planner' | 'test-writer' | 'builder-domain' | 'builder-interface';
+export type Role = 'planner' | 'test-writer' | 'builder-domain' | 'builder-interface' | 'arbiter';
 export interface Contract {
   kind: Kind; name: string; commands: string[]; flags: string[]; routes: string[];
   ports: string[]; exitCodes: string[]; formats: string[]; requirements: string[];
@@ -18,6 +18,7 @@ export class FactoryState extends RuntimeState {
   tasks = new Map<string, Task>();
   files: Record<string, string> = {};
   diagnostics: string[] = [];
+  arbitration?: import('./arbitration.js').Arbitration;
   revision = 0;
 }
 

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { ModelMessageItem, SemanticEvent, TokenUsage, InputTokenDetails, OutputTokenDetails } from '@mozaik-ai/core';
 import { configFromEnv } from '../dist/config.js';
+import { failedTests } from '../dist/arbitration.js';
 import { runFactory } from '../dist/factory.js';
 import { fileCliMain } from '../dist/templates.js';
 
@@ -106,7 +107,12 @@ test('saved live-1 failure is reproduced and predetermined mock replay repairs t
       assert.ok(task);
       tasks.push({ role: task.role, round: task.round, prompt: task.prompt });
       let answer = contract;
-      if (task.role !== 'planner') {
+      if (task.role === 'arbiter') {
+        answer = { decisions: failedTests(task.prompt.split('DIAGNOSTICS:\n')[1] ?? '').map(testName => ({
+          testName, verdict: 'code', specQuote: 'report --input PATH [--min-total N]',
+          reason: 'The parser rejects valid command token counts.', repair: 'Count the command token and repair domain argument validation.'
+        })) };
+      } else if (task.role !== 'planner') {
         const path = task.role === 'test-writer' ? 'tests/acceptance.test.mjs' :
           task.role === 'builder-domain' ? 'src/domain.ts' : 'src/main.ts';
         const content = task.role === 'test-writer' ? (task.round ? repairedAcceptance : originalAcceptance) :

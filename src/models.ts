@@ -1,10 +1,14 @@
 import { defineRuntime, GeminiGenerateContent, RuntimeState, supportedModels } from '@mozaik-ai/core';
-import type { Config } from './config.js';
+import { modelRoles, roleConfig, type Config } from './config.js';
 
 export function liveModels(config: Config): typeof supportedModels {
-  const models = supportedModels.filter(m => m.specification.name === config.model &&
-    m.specification.provider === (config.provider === 'gemini' ? 'google' : 'anthropic'));
-  if (models.length !== 1) throw new Error(`Model ${config.model} is not registered for ${config.provider} in Mozaik 4.1.0`);
+  const selected = new Set([config.model, ...modelRoles.map(role => roleConfig(config, role).model)]);
+  const models = [...selected].map(name => {
+    const matches = supportedModels.filter(m => m.specification.name === name &&
+      m.specification.provider === (config.provider === 'gemini' ? 'google' : 'anthropic'));
+    if (matches.length !== 1) throw new Error(`Model ${name} is not registered for ${config.provider} in Mozaik 4.1.0`);
+    return matches[0];
+  });
   return models.map(model => {
     if (config.provider !== 'gemini') return model;
     const mapper = model.endpoint.endpointMapper;

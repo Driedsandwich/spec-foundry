@@ -1,9 +1,31 @@
+import type { Role } from './types.js';
+
+export const modelRoles: readonly Role[] = ['planner', 'arbiter', 'test-writer', 'builder-domain', 'builder-interface'];
+export interface RoleModelConfig { model: string; inputRate: number; outputRate: number; }
+
 export interface Config {
   mode: 'mock' | 'live'; provider: 'gemini' | 'anthropic'; model: string;
+  roleModels?: Partial<Record<Role, Partial<RoleModelConfig>>>;
   concurrency: number; rpm: number; maxCalls: number; retries: number;
   repairs: number; taskTimeoutMs: number; commandTimeoutMs: number;
   maxUsd: number; inputRate: number; outputRate: number; maxOutputTokens: number;
   mockFault: string;
+}
+
+export function roleConfig(config: Config, role?: Role): RoleModelConfig {
+  if (config.mode === 'mock') return { model: 'mock-fixture', inputRate: 0, outputRate: 0 };
+  const override = role ? config.roleModels?.[role] : undefined;
+  const model = override?.model ?? config.model;
+  if (!model.trim()) throw new Error(`Model for ${role ?? 'default'} must not be empty`);
+  for (const rate of ['inputRate', 'outputRate'] as const) {
+    if (model !== config.model && override?.[rate] === undefined) {
+      throw new Error(`Set explicit ${rate} for ${role}: model ${model} differs from ${config.model}; prices are not guessed`);
+    }
+    if (override?.[rate] !== undefined && (!Number.isFinite(override[rate]) || override[rate]! <= 0)) {
+      throw new Error(`${rate} for ${role} must be a finite number > 0`);
+    }
+  }
+  return { model, inputRate: override?.inputRate ?? config.inputRate, outputRate: override?.outputRate ?? config.outputRate };
 }
 
 export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
@@ -25,7 +47,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
       if (!env[rate]) throw new Error(`Set ${rate} to your provider's current rate; prices are not guessed`);
     }
   }
-  return {
+  const config: Config = {
     mode, provider,
     model: mode === 'mock' ? 'mock-fixture' : env.FACTORY_MODEL ??
       (provider === 'gemini' ? 'gemini-3.5-flash-lite' : 'claude-haiku-4-5'),
@@ -42,4 +64,18 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
     maxOutputTokens: num('FACTORY_MAX_OUTPUT_TOKENS', 12_000, 1, true),
     mockFault: env.FACTORY_MOCK_FAULT ?? '',
   };
+  if (mode === 'live') {
+    for (const role of modelRoles) {
+      const prefix = `FACTORY_${role.replaceAll('-', '_').toUpperCase()}`;
+      const override: Partial<RoleModelConfig> = {};
+      if (env[`${prefix}_MODEL`] !== undefined) override.model = env[`${prefix}_MODEL`];
+      for (const [suffix, field] of [['INPUT', 'inputRate'], ['OUTPUT', 'outputRate']] as const) {
+        const key = `${prefix}_${suffix}_USD_PER_MILLION`;
+        if (env[key] !== undefined) override[field] = num(key, 0, 0.000001);
+      }
+      if (Object.keys(override).length) (config.roleModels ??= {})[role] = override;
+      roleConfig(config, role);
+    }
+  }
+  return config;
 }

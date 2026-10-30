@@ -1,5 +1,5 @@
 import { SemanticEvent, type InferenceInput, type InferenceOutput, type InferenceRunner } from '@mozaik-ai/core';
-import type { Config } from './config.js';
+import { roleConfig, type Config } from './config.js';
 import { errorMessage, providerErrorDetails, Trace } from './trace.js';
 import type { Task } from './types.js';
 
@@ -46,6 +46,7 @@ export class PolicyRunner implements InferenceRunner {
   }
   async run(input: InferenceInput): Promise<InferenceOutput> {
     const task = this.taskFor(input.context.id);
+    const rates = roleConfig(this.config, task?.role);
     const totals = this.costs.get(input.context.id) ?? { usd: 0, unknown: false, input: 0, output: 0, total: 0 };
     this.costs.set(input.context.id, totals);
     for (let attempt = 0; ; attempt++) {
@@ -53,7 +54,7 @@ export class PolicyRunner implements InferenceRunner {
       // UTF-8 bytes are a conservative input allowance, not a tokenizer measurement.
       const inputAllowance = Buffer.byteLength(JSON.stringify(input.context.getItems()));
       const reserve = this.config.mode === 'mock' ? 0 :
-        (inputAllowance * this.config.inputRate + this.config.maxOutputTokens * this.config.outputRate) / 1e6;
+        (inputAllowance * rates.inputRate + this.config.maxOutputTokens * rates.outputRate) / 1e6;
       try {
         this.check(task);
         if (this.spentUsd + this.reservedUsd + reserve > this.config.maxUsd) {
@@ -83,7 +84,7 @@ export class PolicyRunner implements InferenceRunner {
         // Mozaik maps Gemini's candidate and thought counts into separate fields.
         const billableOutput = usage ? usage.outputTokens + (this.config.provider === 'gemini' ? usage.outputTokenDetails.reasoning_tokens : 0) : 0;
         cost = this.config.mode === 'mock' ? 0 : usage ?
-          (usage.inputTokens * this.config.inputRate + billableOutput * this.config.outputRate) / 1e6 : null;
+          (usage.inputTokens * rates.inputRate + billableOutput * rates.outputRate) / 1e6 : null;
         if (usage) {
           totals.input += usage.inputTokens;
           totals.output += usage.outputTokens;
