@@ -1,0 +1,14 @@
+{
+  "runId": "0ed8f890-c206-46df-b9af-48dd51418a8e",
+  "mode": "live",
+  "status": "partial",
+  "buildable": true,
+  "testsPassed": false,
+  "repairRounds": 0,
+  "providerCalls": 6,
+  "peakRequests": 3,
+  "estimatedSpentUsd": 0.244024,
+  "costBasis": "configured rates; unknown attempts retain a reservation; not a billing total",
+  "outdir": "<repo-root>/spec-foundry/out/live5-03",
+  "error": "Test writer failed: No valid test artifact was returned"
+}

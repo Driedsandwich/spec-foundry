@@ -1,0 +1,65 @@
+{
+  "kind": "http",
+  "name": "Task Pages — HTTP API",
+  "inputMode": "none",
+  "invocations": [],
+  "commands": [],
+  "flags": [],
+  "routes": [
+    "GET /health -> 200 {\"ok\":true}",
+    "POST /tasks -> 201 {\"id\":N,\"title\":\"<trimmed title>\"}",
+    "GET /tasks/:id -> 200 task {\"id\":N,\"title\":\"...\"} or 404 NOT_FOUND",
+    "GET /tasks?limit=&after= -> 200 {\"items\":[{\"id\":N,\"title\":\"...\"}],\"nextAfter\":N|null}",
+    "Known routes with unsupported methods -> 405 METHOD_NOT_ALLOWED",
+    "Any other path (including /tasks/ with trailing slash) -> 404 NOT_FOUND"
+  ],
+  "ports": [
+    "Bind 127.0.0.1 only",
+    "PORT env var honored; default 3000 when unset",
+    "PORT=0 means OS-assigned port; startup line reports the actual port",
+    "Emit exactly one startup JSON line on stdout: {\"port\":ACTUAL_PORT}"
+  ],
+  "exitCodes": [
+    "200 OK: GET /health, GET /tasks/:id success, GET /tasks success",
+    "201 Created: POST /tasks success",
+    "400 INVALID_JSON: POST /tasks body is malformed or empty JSON",
+    "400 INVALID_QUERY: GET /tasks query invalid",
+    "404 NOT_FOUND: unknown path, /tasks/ with trailing slash, missing task, malformed task ID",
+    "405 METHOD_NOT_ALLOWED: known route with unsupported method",
+    "415 UNSUPPORTED_MEDIA_TYPE: POST /tasks without application/json content type",
+    "422 INVALID_INPUT: valid JSON with invalid shape, extra fields, or invalid title"
+  ],
+  "formats": [
+    "All error responses: {\"error\":{\"code\":\"CODE\"}} where CODE is one of NOT_FOUND, INVALID_QUERY, INVALID_JSON, INVALID_INPUT, UNSUPPORTED_MEDIA_TYPE, METHOD_NOT_ALLOWED",
+    "JSON responses use Content-Type application/json (a charset parameter is allowed)",
+    "Response body fields are exact; key order and whitespace do not matter",
+    "Startup line on stdout: {\"port\":ACTUAL_PORT}",
+    "Task object: {\"id\":integer,\"title\":string}",
+    "Page object: {\"items\":[task,...],\"nextAfter\":integer or null}",
+    "Diagnostics/logging go to stderr, never stdout (stdout carries only the one startup line)"
+  ],
+  "requirements": [
+    "State is in-memory only; a fresh process has empty task list and next numeric ID 1; no persistence required.",
+    "IDs are numeric, start at 1, and increase only on successful task creation; any failed POST (415, 400, 422) consumes no ID and creates no task.",
+    "POST /tasks check order: (1) route/method selection (unknown path 404, unsupported method 405 happen before any body or content-type inspection), (2) Content-Type must be application/json, case-insensitive media type, parameters such as charset allowed, else 415 UNSUPPORTED_MEDIA_TYPE, (3) body must be parseable JSON, malformed or empty body -> 400 INVALID_JSON, (4) shape and value validation -> 422 INVALID_INPUT, (5) only then create the task and consume ID. All failures occur before any mutation.",
+    "Malformed/empty JSON (400 INVALID_JSON) is distinct from syntactically valid JSON with the wrong shape (422 INVALID_INPUT): valid JSON that is an array, null, string, number, boolean, or an object that is not exactly {\"title\":...} must give 422, not 400.",
+    "POST /tasks body must be a JSON object with exactly one key, title. Missing title, any extra field (whatever its key name), or non-string title (number, null, object, array, boolean) -> 422 INVALID_INPUT.",
+    "Title validation: lexical/type check that title is a string; then trim using JavaScript whitespace (String.prototype.trim semantics); then range check that the trimmed title has 1 to 80 UTF-16 code units (JavaScript string length, not bytes or code points). Empty-after-trim or >80 code units -> 422 INVALID_INPUT. The stored and returned title is the trimmed value (e.g. \"  Buy milk \" -> \"Buy milk\"). Exactly 80 code units is valid, 81 is invalid.",
+    "Successful POST returns 201 with {\"id\":1,\"title\":\"Buy milk\"} shape (id is the newly assigned ID).",
+    "GET /tasks/:id ID validation: lexical syntax must match [1-9][0-9]*; parsed value must be a safe integer (<= 9007199254740991); IDs failing either check (leading zeros, 0, signs, non-digits, too large) return 404 NOT_FOUND, not 400. A well-formed ID that does not exist also returns 404 NOT_FOUND.",
+    "GET /tasks/:id success returns 200 with the task {\"id\":N,\"title\":\"...\"}.",
+    "GET /tasks accepts only query parameters limit and after. Unknown parameters -> 400 INVALID_QUERY. Duplicate parameters (even with the same value) -> 400 INVALID_QUERY.",
+    "GET /tasks limit: default 2 when absent; lexical syntax must be canonical unsigned decimal (0 or no leading zeros, digits only; no sign, decimal point, exponent, whitespace, or empty value); parsed integer range 1-5; otherwise 400 INVALID_QUERY.",
+    "GET /tasks after: default 0 when absent; lexical syntax must be canonical unsigned decimal (0 or no leading zeros, digits only; no sign, decimal, exponent, whitespace, or empty value); parsed value must be a safe integer within range 0-9007199254740991 (values beyond must not be rounded, they are rejected); otherwise 400 INVALID_QUERY. after need not name an existing task.",
+    "GET /tasks pagination: return tasks with ID > after, in ascending ID order, at most limit items, as {\"items\":[...],\"nextAfter\":N}. nextAfter is the ID of the last returned item only if more eligible tasks (ID > after) exist beyond the returned page; otherwise null. An empty page has items [] and nextAfter null.",
+    "Pagination is not a snapshot: tasks created after earlier requests appear in subsequent requests.",
+    "Example: with IDs 1,2,3, GET /tasks returns items 1,2 and nextAfter 2; GET /tasks?after=2 returns item 3 and nextAfter null. An empty-title POST consumes no ID.",
+    "Query strings on routes other than GET /tasks (e.g. /health, /tasks/:id, POST /tasks) are ignored and cause no error.",
+    "GET /health returns 200 {\"ok\":true}.",
+    "Known routes are /health, /tasks, and /tasks/:id; a known route with an unsupported method returns 405 METHOD_NOT_ALLOWED. All other paths return 404 NOT_FOUND. /tasks/ (trailing slash) is an unknown path -> 404 NOT_FOUND.",
+    "Route selection precedes body validation: e.g. POST to an unknown path returns 404 and PUT/DELETE to /tasks returns 405 regardless of body or content type.",
+    "Out of scope: HEAD and OPTIONS handling, and request bodies over 64 KiB.",
+    "Server binds only to 127.0.0.1, uses PORT env (default 3000, 0 = OS-assigned) and prints exactly one startup line {\"port\":ACTUAL_PORT} to stdout; diagnostics go to stderr.",
+    "No CLI invocations apply: HTTP service uses inputMode none and empty invocations."
+  ]
+}

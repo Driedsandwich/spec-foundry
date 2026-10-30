@@ -1,0 +1,11 @@
+{
+  "spec": "03-config-merge.test.mjs",
+  "mode": "live",
+  "buildPassed": true,
+  "tests": 5,
+  "passed": 0,
+  "failed": 5,
+  "skipped": 0,
+  "success": false,
+  "time": "2026-10-30T12:21:50.313Z"
+}
