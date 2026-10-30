@@ -6,7 +6,7 @@ One Markdown spec in; a small TypeScript CLI or HTTP API out. Five Mozaik agent 
 npm run factory -- <spec.md> <new-output-folder>
 ```
 
-This is a minimal [Software Factory track](https://jigjoy.ai/tracks/software-factory) entry for developers turning a small, precise spec into an executable prototype. Five recorded Haiku practice outputs passed **18/22 independent test cases**, but all five factory runs reported partial failure because generated acceptance tests remained failing. M3 adds spec-backed arbitration and targeted prompt guidance. **No new live generation or hidden-task result is claimed for this revision.**
+This is a minimal [Software Factory track](https://jigjoy.ai/tracks/software-factory) entry for developers turning a small, precise spec into an executable prototype. Five recorded Haiku practice outputs passed **18/22 independent test cases**, but all five factory runs reported partial failure because generated acceptance tests remained failing. Two later mixed-model recordings scored **0/5 and 4/4**, both with partial factory results; see the evidence below. M3 adds spec-backed arbitration and targeted prompt guidance. No hidden-task result is claimed. [Submission text](SUBMISSION.md) includes short and full form fields.
 
 ## Quick start: no credentials
 
@@ -14,6 +14,14 @@ Use **Node 22+** and npm. Node 22 is the tested baseline for the pinned Mozaik d
 
 ```sh
 npm ci
+npm run demo
+```
+
+**Judges: run `npm run demo` first after installation.** It builds the factory, forces mock mode on the bundled Number Stats practice spec, and prints the independent practice-suite score (**4/4** expected). Each invocation retains a fresh `out/demo-stats-*` folder with source, trace, factory result and `.factory/practice-score-01.json`. The demo ignores inherited provider credentials and `FACTORY_*` settings. It needs no credentials or network after installation and never reinstalls dependencies. This is fixture-based validation, not a live or hidden-task score.
+
+For individual build, test, generation and inspection commands:
+
+```sh
 npm run build
 npm test
 npm run factory -- docs/prep/practice/specs/01-number-stats.md out/stats
@@ -179,6 +187,17 @@ Total: **18/22 cases; 2/5 complete practice suites**. All five generated accepta
 
 M3 replayed 03 and 04 in temporary copies, reproducing 3/5 and 4/5. The defects were prototype-key loss, an invented path restriction, and partial numeric-regexp matching that broke error precedence. The 06 HTTP replay was blocked by `listen EPERM`; running the same test bodies through a direct domain adapter reproduced 3/4, including wrong classification of valid JSON null/arrays. That adapter result does **not** validate HTTP transport. Reusable planner/builder/test-writer guidance now covers those distinctions, native whitespace/length semantics and atomic persistence. See [the practice analysis](docs/m3-practice-analysis.md) for evidence and additional probes. New-generation improvement remains unmeasured.
 
+## Recorded mixed-model practice results
+
+These existing live recordings use `claude-sonnet-5-5` for planning and `claude-haiku-4-5` for test writing and both builders. They were inspected for the submission text, not regenerated.
+
+| Spec | Recording | Independent passed / total | Factory result | Recorded limitation |
+| --- | --- | ---: | --- | --- |
+| 03 Config Merge | [live5-03-mixed](runs/live5-03-mixed) | 0 / 5 | partial | Test writer returned malformed JSON on all three attempts; no valid test artifact was accepted. |
+| 06 Task Pages | [live5-06-mixed](runs/live5-06-mixed) | 4 / 4 | partial | Generated test commands timed out in all three rounds. Three Sonnet arbiter tasks completed, but generated acceptance did not pass. |
+
+Each folder contains `.factory/result.json`, `.factory/practice-score-*.json` and `.factory/trace.jsonl`. Both results record peak request concurrency **3**. In `live5-06-mixed`, the initial test-writer and both builder loops overlap for **4.180 seconds**; subsequent builder repair loops also overlap. The independent 4/4 score does not turn the factory's partial result into a pass. These two observations do not establish a general improvement from mixed models or arbitration.
+
 ## Real live run 1: failed, preserved as evidence
 
 [runs/live-1](runs/live-1) is the real `gemini-3.5-flash-lite` Sales Report output, not a mock. Its recorded trace spans **22.134 seconds** (about 23 seconds), with eight runner attempts, two exhausted builder repair rounds and an estimated **$0.0260918** at the recorded rates. The build passed, generated acceptance failed, and the independent practice score was **0/5**. The original sources, contract, state, trace, human-step log and score are unchanged.
@@ -225,11 +244,17 @@ This writes `hidden/unseen-spec/`, prints and saves a README-ready `.factory/hid
 
 ## Limitations
 
-The two-module split suits small programs. There is no arbitrary dependency installation, external-service provisioning, automatic submission or crash resume. Large specs may exceed context/output budgets. Self-written tests, planner examples and the arbiter can misinterpret requirements; exact quotation checks establish provenance, not semantic correctness. Independent organizer tests establish hidden-task success. Excluding a contradictory case reduces coverage until corrected; exclusions are never counted as passed original assertions. Artifact checks catch specific harness mistakes, not every possible test defect. Builders cannot edit tests. Live arbitration, mixed-model improvement, rate behavior and billing accuracy remain unverified; recorded Haiku generation is real. Full instruction isolation and execution sandboxing are outside this minimal version.
+The two-module split suits small programs. There is no arbitrary dependency installation, external-service provisioning, automatic submission or crash resume. Large specs may exceed context/output budgets. Self-written tests, planner examples and the arbiter can misinterpret requirements; exact quotation checks establish provenance, not semantic correctness. Independent organizer tests establish hidden-task success. Excluding a contradictory case reduces coverage until corrected; exclusions are never counted as passed original assertions. Artifact checks catch specific harness mistakes, not every possible test defect. Builders cannot edit tests. Live arbiter calls are recorded in `runs/live5-06-mixed`, but successful live arbitration recovery, general mixed-model improvement, rate behavior and billing accuracy remain unverified. Full instruction isolation and execution sandboxing are outside this minimal version.
 
 ## M3 offline validation
 
 `npm run build` passed. `npm test` ran **46 tests: 45 passed, 1 failed, 0 skipped**. The required HTTP mock integration test could not complete because loopback binding was denied (`listen EPERM`); it was not weakened or skipped. The eight arbitration regressions, role pricing/model tests, hidden-summary tests and saved CLI recording replay passed. No fresh live generation was performed.
+
+## Submission and demo verification
+
+The submission/demo changes were checked on Node **22.22.3**, consistent with `engines.node: ">=22"` in both package manifests. An isolated local clone, with the uncommitted demo changes applied and no `node_modules` or `dist`, passed `npm ci --offline --no-audit --no-fund` using cached packages, then the documented `npm run demo`. The build and independent Number Stats suite passed **4/4**. This verifies installation from the lockfile and the demo; remote repository access and an uncached network install were not tested.
+
+`npm test` ran **47 tests: 46 passed, 1 failed, 0 skipped**. The new demo regression passed, including repeated invocations and inherited live/fault settings. The HTTP mock integration test remains blocked by denied loopback binding (`listen EPERM`), also confirmed by a direct bind check. Its assertions remain unchanged; the complete suite is not claimed to pass. No provider calls were made for this verification.
 
 ## Scope of work
 
