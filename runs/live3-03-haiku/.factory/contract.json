@@ -1,0 +1,320 @@
+{
+  "kind": "cli",
+  "name": "config-merge",
+  "inputMode": "files",
+  "invocations": [
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json",
+        "--out",
+        "out.json"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{\"a\":1,\"b\":{\"x\":1},\"c\":3}"
+        },
+        {
+          "path": "patch.json",
+          "content": "{\"b\":{\"y\":2},\"c\":null}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--patch",
+        "patch.json",
+        "--base",
+        "base.json",
+        "--out",
+        "out.json"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{\"x\":10}"
+        },
+        {
+          "path": "patch.json",
+          "content": "{\"y\":20}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--out",
+        "out.json",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{}"
+        },
+        {
+          "path": "patch.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json",
+        "--out",
+        "out.json",
+        "--base",
+        "base.json"
+      ],
+      "input": "",
+      "code": 2,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{}"
+        },
+        {
+          "path": "patch.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json"
+      ],
+      "input": "",
+      "code": 2,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json",
+        "--out",
+        "out.json",
+        "extra"
+      ],
+      "input": "",
+      "code": 2,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{}"
+        },
+        {
+          "path": "patch.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json",
+        "--out",
+        "out.json"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{invalid json}"
+        },
+        {
+          "path": "patch.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json",
+        "--out",
+        "out.json"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "[1,2,3]"
+        },
+        {
+          "path": "patch.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json",
+        "--out",
+        "out.json"
+      ],
+      "input": "",
+      "code": 4,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        ".",
+        "--patch",
+        "patch.json",
+        "--out",
+        "out.json"
+      ],
+      "input": "",
+      "code": 2,
+      "files": [
+        {
+          "path": "patch.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "base.json",
+        "--out",
+        "out.json"
+      ],
+      "input": "",
+      "code": 2,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "merge",
+        "--base",
+        "base.json",
+        "--patch",
+        "patch.json",
+        "--out",
+        "base.json"
+      ],
+      "input": "",
+      "code": 2,
+      "files": [
+        {
+          "path": "base.json",
+          "content": "{}"
+        },
+        {
+          "path": "patch.json",
+          "content": "{}"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    "merge"
+  ],
+  "flags": [
+    "--base",
+    "--patch",
+    "--out"
+  ],
+  "routes": [],
+  "ports": [],
+  "exitCodes": [
+    "0",
+    "2",
+    "3",
+    "4"
+  ],
+  "formats": [
+    "JSON object"
+  ],
+  "requirements": [
+    "Shallow merge two JSON config files",
+    "Read base and patch as UTF-8 JSON objects",
+    "Flag --base PATH required exactly once",
+    "Flag --patch PATH required exactly once",
+    "Flag --out PATH required exactly once",
+    "Flags may appear in any order",
+    "Each PATH is nonempty and may contain spaces",
+    "Each PATH may be relative to cwd",
+    "Reject other arguments before touching files",
+    "Reject missing values before touching files",
+    "Reject repeated flags before touching files",
+    "Resolve paths and reject if any two are identical after normalization",
+    "Reject path aliases using . or .. as USAGE error exit 2",
+    "Reject unknown flags as USAGE error exit 2",
+    "For each own top-level patch key: null value deletes that key from base",
+    "Other patch values replace base values wholesale without recursion",
+    "Keys including __proto__, constructor, toString are ordinary data",
+    "Preserve unpatched keys from base",
+    "Sort output top-level keys lexicographically by JavaScript string comparison",
+    "Nested key order is unconstrained",
+    "Write compact JSON plus LF to out file",
+    "Replace existing out file atomically",
+    "Parent directory of out must exist; do not create it",
+    "Do not modify base or patch files",
+    "Exit 0 on success with empty stderr and stdout containing {\"written\":true} plus LF",
+    "Exit 2 USAGE for invalid invocation or overlapping paths with compact JSON error on stderr",
+    "Exit 4 IO_ERROR for read/write failures including directory paths with compact JSON error on stderr",
+    "Exit 3 INVALID_JSON for unparseable JSON with compact JSON error on stderr",
+    "Exit 3 INVALID_INPUT for parsed non-object with compact JSON error on stderr",
+    "All errors have empty stdout and compact {\"error\":{\"code\":\"CODE\"}} plus LF on stderr",
+    "Process base before patch; finish all validation before replacing out",
+    "Leave existing output file bytes unchanged if any failure occurs",
+    "Empty patch is valid; deleting missing key is no-op"
+  ]
+}

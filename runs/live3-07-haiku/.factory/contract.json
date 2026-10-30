@@ -1,0 +1,63 @@
+{
+  "kind": "http",
+  "name": "Versioned KV",
+  "inputMode": "none",
+  "invocations": [],
+  "commands": [],
+  "flags": [],
+  "routes": [
+    "/health",
+    "GET /kv/:key",
+    "PUT /kv/:key",
+    "DELETE /kv/:key"
+  ],
+  "ports": [
+    "3000"
+  ],
+  "exitCodes": [],
+  "formats": [
+    "application/json"
+  ],
+  "requirements": [
+    "Bind to 127.0.0.1",
+    "PORT env default 3000; 0 means OS-assigned port",
+    "Print startup JSON line {\"port\":ACTUAL_PORT} to stdout",
+    "GET /health returns 200 {\"ok\":true}",
+    "All responses use application/json with optional charset",
+    "Process starts empty",
+    "Keys match [a-z][a-z0-9_-]{0,31}",
+    "Invalid keys and unknown paths return 404 NOT_FOUND",
+    "No URL-encoded keys exercised",
+    "GET /kv/:key returns 200 {\"value\":V,\"version\":N} or 404 NOT_FOUND",
+    "PUT /kv/:key accepts exactly {\"value\":V,\"expectedVersion\":N}",
+    "V can be any JSON value including null",
+    "N is integer 0–1,000,000",
+    "Missing keys have version 0",
+    "If N equals current version: create/update key, advance version by one, return {\"value\":V,\"version\":N+1}",
+    "PUT creates returns 201; update returns 200",
+    "If N does not equal current version: return 409 VERSION_CONFLICT without mutation",
+    "Equal values still increment version",
+    "Stored versions above 1,000,000 not exercised",
+    "Updating key never changes another key",
+    "DELETE /kv/:key requires exactly {\"expectedVersion\":N}",
+    "N is integer 1–1,000,000",
+    "Missing key to DELETE: 404 NOT_FOUND",
+    "Wrong existing version on DELETE: 409 VERSION_CONFLICT",
+    "DELETE success: 200 {\"deleted\":true}",
+    "Recreated key starts at version 1; no tombstones",
+    "Return independent JSON data not aliases",
+    "Two concurrent writes with same expectedVersion yield one success and one conflict",
+    "Read never sees partial update",
+    "PUT and DELETE require application/json case-insensitive with optional parameters; otherwise 415 UNSUPPORTED_MEDIA_TYPE",
+    "Empty or malformed JSON: 400 INVALID_JSON",
+    "Invalid shapes, extra keys, or invalid N: 422 INVALID_INPUT",
+    "Errors are exactly {\"error\":{\"code\":\"CODE\"}}",
+    "Validate body before checking existence/version",
+    "Known routes with other methods: 405 METHOD_NOT_ALLOWED",
+    "Routing precedes body validation",
+    "Ignore query strings",
+    "Trailing slashes are different paths",
+    "Diagnostics use stderr",
+    "HEAD, OPTIONS, encoded keys, and bodies over 64 KiB out of scope"
+  ]
+}

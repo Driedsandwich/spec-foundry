@@ -1,0 +1,413 @@
+{
+  "contract": {
+    "kind": "cli",
+    "name": "config-merge",
+    "inputMode": "files",
+    "invocations": [
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json",
+          "--out",
+          "out.json"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{\"a\":1,\"b\":{\"x\":1},\"c\":3}"
+          },
+          {
+            "path": "patch.json",
+            "content": "{\"b\":{\"y\":2},\"c\":null}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--patch",
+          "patch.json",
+          "--base",
+          "base.json",
+          "--out",
+          "out.json"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{\"x\":10}"
+          },
+          {
+            "path": "patch.json",
+            "content": "{\"y\":20}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--out",
+          "out.json",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{}"
+          },
+          {
+            "path": "patch.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json",
+          "--out",
+          "out.json",
+          "--base",
+          "base.json"
+        ],
+        "input": "",
+        "code": 2,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{}"
+          },
+          {
+            "path": "patch.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json"
+        ],
+        "input": "",
+        "code": 2,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json",
+          "--out",
+          "out.json",
+          "extra"
+        ],
+        "input": "",
+        "code": 2,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{}"
+          },
+          {
+            "path": "patch.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json",
+          "--out",
+          "out.json"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{invalid json}"
+          },
+          {
+            "path": "patch.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json",
+          "--out",
+          "out.json"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "[1,2,3]"
+          },
+          {
+            "path": "patch.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json",
+          "--out",
+          "out.json"
+        ],
+        "input": "",
+        "code": 4,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          ".",
+          "--patch",
+          "patch.json",
+          "--out",
+          "out.json"
+        ],
+        "input": "",
+        "code": 2,
+        "files": [
+          {
+            "path": "patch.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "base.json",
+          "--out",
+          "out.json"
+        ],
+        "input": "",
+        "code": 2,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{}"
+          }
+        ]
+      },
+      {
+        "args": [
+          "merge",
+          "--base",
+          "base.json",
+          "--patch",
+          "patch.json",
+          "--out",
+          "base.json"
+        ],
+        "input": "",
+        "code": 2,
+        "files": [
+          {
+            "path": "base.json",
+            "content": "{}"
+          },
+          {
+            "path": "patch.json",
+            "content": "{}"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      "merge"
+    ],
+    "flags": [
+      "--base",
+      "--patch",
+      "--out"
+    ],
+    "routes": [],
+    "ports": [],
+    "exitCodes": [
+      "0",
+      "2",
+      "3",
+      "4"
+    ],
+    "formats": [
+      "JSON object"
+    ],
+    "requirements": [
+      "Shallow merge two JSON config files",
+      "Read base and patch as UTF-8 JSON objects",
+      "Flag --base PATH required exactly once",
+      "Flag --patch PATH required exactly once",
+      "Flag --out PATH required exactly once",
+      "Flags may appear in any order",
+      "Each PATH is nonempty and may contain spaces",
+      "Each PATH may be relative to cwd",
+      "Reject other arguments before touching files",
+      "Reject missing values before touching files",
+      "Reject repeated flags before touching files",
+      "Resolve paths and reject if any two are identical after normalization",
+      "Reject path aliases using . or .. as USAGE error exit 2",
+      "Reject unknown flags as USAGE error exit 2",
+      "For each own top-level patch key: null value deletes that key from base",
+      "Other patch values replace base values wholesale without recursion",
+      "Keys including __proto__, constructor, toString are ordinary data",
+      "Preserve unpatched keys from base",
+      "Sort output top-level keys lexicographically by JavaScript string comparison",
+      "Nested key order is unconstrained",
+      "Write compact JSON plus LF to out file",
+      "Replace existing out file atomically",
+      "Parent directory of out must exist; do not create it",
+      "Do not modify base or patch files",
+      "Exit 0 on success with empty stderr and stdout containing {\"written\":true} plus LF",
+      "Exit 2 USAGE for invalid invocation or overlapping paths with compact JSON error on stderr",
+      "Exit 4 IO_ERROR for read/write failures including directory paths with compact JSON error on stderr",
+      "Exit 3 INVALID_JSON for unparseable JSON with compact JSON error on stderr",
+      "Exit 3 INVALID_INPUT for parsed non-object with compact JSON error on stderr",
+      "All errors have empty stdout and compact {\"error\":{\"code\":\"CODE\"}} plus LF on stderr",
+      "Process base before patch; finish all validation before replacing out",
+      "Leave existing output file bytes unchanged if any failure occurs",
+      "Empty patch is valid; deleting missing key is no-op"
+    ]
+  },
+  "revision": 8,
+  "tasks": [
+    {
+      "id": "planner-0-1",
+      "role": "planner",
+      "round": 0,
+      "status": "done",
+      "contextId": "bece5bd5-6ead-436a-8a12-fbd880abe906",
+      "loopId": "5ebf9d81-e189-442f-8b73-87eaddcc5fbc"
+    },
+    {
+      "id": "test-writer-0-2",
+      "role": "test-writer",
+      "round": 0,
+      "status": "failed",
+      "contextId": "80a20891-a948-4d7e-99f2-1075ec7e3631",
+      "loopId": "f2e8a2c0-5fcc-4ecf-8f1d-62eb795edd3e",
+      "error": "Unterminated string in JSON at position 33564 (line 1 column 33565)"
+    },
+    {
+      "id": "builder-domain-0-3",
+      "role": "builder-domain",
+      "round": 0,
+      "status": "done",
+      "contextId": "29b4cb10-0592-475e-a1ab-93835f4c1587",
+      "loopId": "e4d67d09-28cf-4be5-9d43-e543d15d8b96"
+    },
+    {
+      "id": "builder-interface-0-4",
+      "role": "builder-interface",
+      "round": 0,
+      "status": "done",
+      "contextId": "797d5075-fb4f-4ed3-8ad6-5b638fa0332f",
+      "loopId": "db91fb85-0e2e-4c7d-a3d6-ddbc9e9dfce0"
+    },
+    {
+      "id": "test-writer-1-5",
+      "role": "test-writer",
+      "round": 1,
+      "status": "failed",
+      "contextId": "803c28f6-eb05-41c2-afcb-4e7ca841595e",
+      "loopId": "cccaad16-da6a-4499-b5b1-d12f4c843c8b",
+      "error": "Unterminated string in JSON at position 31987 (line 1 column 31988)"
+    },
+    {
+      "id": "test-writer-2-6",
+      "role": "test-writer",
+      "round": 2,
+      "status": "done",
+      "contextId": "32a9aecb-9567-43bb-b8d9-ad7a24aaf5ff",
+      "loopId": "2883f8cf-4b73-4f33-88c8-dcd4bc50e966"
+    },
+    {
+      "id": "builder-domain-1-7",
+      "role": "builder-domain",
+      "round": 1,
+      "status": "done",
+      "contextId": "bc4ef44d-028a-4ca9-af6d-1360121ec6c1",
+      "loopId": "2d02ff39-8143-49cb-8a20-4cabacfb2bbc"
+    },
+    {
+      "id": "builder-interface-1-8",
+      "role": "builder-interface",
+      "round": 1,
+      "status": "done",
+      "contextId": "ec2b6ad7-f719-4334-877d-edadbd36fb67",
+      "loopId": "4ec018d3-96e2-41af-9a31-f6f720e20e3f"
+    },
+    {
+      "id": "builder-domain-2-9",
+      "role": "builder-domain",
+      "round": 2,
+      "status": "done",
+      "contextId": "765c9ffd-0e46-4272-849f-e87da1da30a8",
+      "loopId": "968402ab-82ae-4057-a71c-e226d7ad1029"
+    },
+    {
+      "id": "builder-interface-2-10",
+      "role": "builder-interface",
+      "round": 2,
+      "status": "done",
+      "contextId": "5e3da686-098a-43cd-8a27-34e876722312",
+      "loopId": "388118c7-1957-40f0-b151-d20307f779ca"
+    }
+  ],
+  "diagnostics": [
+    "ROUND 0\nTASK FAILURES:\ntest-writer-0-2: Unterminated string in JSON at position 33564 (line 1 column 33565)\ntest-writer-1-5: Unterminated string in JSON at position 31987 (line 1 column 31988)\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: merge with valid base and patch\nnot ok 1 - merge with valid base and patch\n  ---\n  duration_ms: 26.081583\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:8:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:17:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: merge with flags in different order\nnot ok 2 - merge with flags in different order\n  ---\n  duration_ms: 23.570792\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:27:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:36:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge with path containing spaces\nnot ok 3 - merge with path containing spaces\n  ---\n  duration_ms: 23.817042\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:46:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:55:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge replaces base value wholesale\nnot ok 4 - merge replaces base value wholesale\n  ---\n  duration_ms: 23.662958\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:64:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:73:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge null value deletes key\nnot ok 5 - merge null value deletes key\n  ---\n  duration_ms: 23.3175\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:81:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:90:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge with empty patch\nnot ok 6 - merge with empty patch\n  ---\n  duration_ms: 24.9985\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:98:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:107:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge deletes missing key is no-op\nnot ok 7 - merge deletes missing key is no-op\n  ---\n  duration_ms: 22.385416\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:115:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:124:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge sorts output keys lexicographically\nnot ok 8 - merge sorts output keys lexicographically\n  ---\n  duration_ms: 23.268167\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:132:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:141:12)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge special keys as ordinary data\nnot ok 9 - merge special keys as ordinary data\n  ---\n  duration_ms: 22.768375\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:149:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:158:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge replaces existing output file\nnot ok 10 - merge replaces existing output file\n  ---\n  duration_ms: 26.070541\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:166:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:176:12)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge missing base flag\nok 11 - merge missing base flag\n  ---\n  duration_ms: 22.847125\n  type: 'test'\n  ...\n# Subtest: merge missing patch flag\nok 12 - merge missing patch flag\n  ---\n  duration_ms: 23.338917\n  type: 'test'\n  ...\n# Subtest: merge missing out flag\nok 13 - merge missing out flag\n  ---\n  duration_ms: 23.988084\n  type: 'test'\n  ...\n# Subtest: merge repeated base flag\nok 14 - merge repeated base flag\n  ---\n  duration_ms: 21.984875\n  type: 'test'\n  ...\n# Subtest: merge repeated patch flag\nok 15 - merge repeated patch flag\n  ---\n  duration_ms: 22.752208\n  type: 'test'\n  ...\n# Subtest: merge repeated out flag\nok 16 - merge repeated out flag\n  ---\n  duration_ms: 22.798042\n  type: 'test'\n  ...\n# Subtest: merge missing value for flag\nok 17 - merge missing value for flag\n  ---\n  duration_ms: 22.6475\n  type: 'test'\n  ...\n# Subtest: merge extra positional argument\nok 18 - merge extra positional argument\n  ---\n  duration_ms: 21.503542\n  type: 'test'\n  ...\n# Subtest: merge base and patch same path\nok 19 - merge base and patch same path\n  ---\n  duration_ms: 23.427833\n  type: 'test'\n  ...\n# Subtest: merge base and out same path\nok 20 - merge base and out same path\n  ---\n  duration_ms: 22.765208\n  type: 'test'\n  ...\n# Subtest: merge patch and out same path\nok 21 - merge patch and out same path\n  ---\n  duration_ms: 23.322458\n  type: 'test'\n  ...\n# Subtest: merge base with dot dot path\nok 22 - merge base with dot dot path\n  ---\n  duration_ms: 27.33575\n  type: 'test'\n  ...\n# Subtest: merge patch with dot path\nok 23 - merge patch with dot path\n  ---\n  duration_ms: 23.375584\n  type: 'test'\n  ...\n# Subtest: merge base file not found\nnot ok 24 - merge base file not found\n  ---\n  duration_ms: 24.202417\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:392:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:400:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge patch file not found\nnot ok 25 - merge patch file not found\n  ---\n  duration_ms: 23.445375\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:408:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:416:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge out parent directory missing\nnot ok 26 - merge out parent directory missing\n  ---\n  duration_ms: 23.129167\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:424:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:433:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base is directory\nnot ok 27 - merge base is directory\n  ---\n  duration_ms: 0.349416\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:441:1'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, open '/tmp/cfg-6KX8M9/basedir/dummy'\"\n  code: 'ENOENT'\n  stack: |-\n    async open (node:internal/fs/promises:639:25)\n    async writeFile (node:internal/fs/promises:1219:14)\n    async TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:447:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge invalid json in base\nnot ok 28 - merge invalid json in base\n  ---\n  duration_ms: 23.9525\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:458:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:467:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge invalid json in patch\nnot ok 29 - merge invalid json in patch\n  ---\n  duration_ms: 21.575875\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:475:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:484:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base json is array not object\nnot ok 30 - merge base json is array not object\n  ---\n  duration_ms: 22.499917\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:492:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:501:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base json is null\nnot ok 31 - merge base json is null\n  ---\n  duration_ms: 23.7385\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:509:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:518:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge patch json is array not object\nnot ok 32 - merge patch json is array not object\n  ---\n  duration_ms: 23.786\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:526:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:535:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge patch json is string not object\nnot ok 33 - merge patch json is string not object\n  ---\n  duration_ms: 23.111625\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:543:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:552:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base and patch both invalid json base error first\nnot ok 34 - merge base and patch both invalid json base error first\n  ---\n  duration_ms: 23.52225\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:560:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:569:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge does not modify existing output on usage error\nok 35 - merge does not modify existing output on usage error\n  ---\n  duration_ms: 22.837167\n  type: 'test'\n  ...\n# Subtest: merge does not modify output on io error\nnot ok 36 - merge does not modify output on io error\n  ---\n  duration_ms: 24.863291\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:596:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:606:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge does not modify output on invalid json error\nnot ok 37 - merge does not modify output on invalid json error\n  ---\n  duration_ms: 23.595667\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:614:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:625:12)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge compact json no extra whitespace\nnot ok 38 - merge compact json no extra whitespace\n  ---\n  duration_ms: 25.419667\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:633:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:642:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge nested object order unconstrained\nnot ok 39 - merge nested object order unconstrained\n  ---\n  duration_ms: 24.886625\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:651:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:660:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 0: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 40 - contract invocation 0: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 26.771209\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: contract invocation 1: [\"merge\",\"--patch\",\"patch.json\",\"--base\",\"base.json\",\"--out\",\"out.json\"]\nnot ok 41 - contract invocation 1: [\"merge\",\"--patch\",\"patch.json\",\"--base\",\"base.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 23.524208\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 2: [\"merge\",\"--out\",\"out.json\",\"--base\",\"base.json\",\"--patch\",\"patch.json\"]\nnot ok 42 - contract invocation 2: [\"merge\",\"--out\",\"out.json\",\"--base\",\"base.json\",\"--patch\",\"patch.json\"]\n  ---\n  duration_ms: 24.754584\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 3: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"--base\",\"base.json\"]\nok 43 - contract invocation 3: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"--base\",\"base.json\"]\n  ---\n  duration_ms: 23.00575\n  type: 'test'\n  ...\n# Subtest: contract invocation 4: [\"merge\",\"--base\",\"base.json\"]\nok 44 - contract invocation 4: [\"merge\",\"--base\",\"base.json\"]\n  ---\n  duration_ms: 23.124416\n  type: 'test'\n  ...\n# Subtest: contract invocation 5: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"extra\"]\nok 45 - contract invocation 5: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"extra\"]\n  ---\n  duration_ms: 23.631834\n  type: 'test'\n  ...\n# Subtest: contract invocation 6: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 46 - contract invocation 6: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 24.138375\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 7: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 47 - contract invocation 7: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 22.313458\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 8: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 48 - contract invocation 8: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 22.795208\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 9: [\"merge\",\"--base\",\".\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nok 49 - contract invocation 9: [\"merge\",\"--base\",\".\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 23.911208\n  type: 'test'\n  ...\n# Subtest: contract invocation 10: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"base.json\",\"--out\",\"out.json\"]\nok 50 - contract invocation 10: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"base.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 24.878959\n  type: 'test'\n  ...\n# Subtest: contract invocation 11: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"base.json\"]\nok 51 - contract invocation 11: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"base.json\"]\n  ---\n  duration_ms: 24.175584\n  type: 'test'\n  ...\n1..51\n# tests 51\n# suites 0\n# pass 20\n# fail 31\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 929.825875\n",
+    "ROUND 1\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: merge with valid base and patch\nnot ok 1 - merge with valid base and patch\n  ---\n  duration_ms: 26.078084\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:8:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:17:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: merge with flags in different order\nnot ok 2 - merge with flags in different order\n  ---\n  duration_ms: 22.795709\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:27:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:36:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge with path containing spaces\nnot ok 3 - merge with path containing spaces\n  ---\n  duration_ms: 22.713208\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:46:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:55:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge replaces base value wholesale\nnot ok 4 - merge replaces base value wholesale\n  ---\n  duration_ms: 23.922167\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:64:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:73:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge null value deletes key\nnot ok 5 - merge null value deletes key\n  ---\n  duration_ms: 22.096\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:81:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:90:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge with empty patch\nnot ok 6 - merge with empty patch\n  ---\n  duration_ms: 22.2915\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:98:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:107:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge deletes missing key is no-op\nnot ok 7 - merge deletes missing key is no-op\n  ---\n  duration_ms: 22.66075\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:115:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:124:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge sorts output keys lexicographically\nnot ok 8 - merge sorts output keys lexicographically\n  ---\n  duration_ms: 22.236292\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:132:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:141:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge special keys as ordinary data\nnot ok 9 - merge special keys as ordinary data\n  ---\n  duration_ms: 22.902416\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:149:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:158:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge replaces existing output file\nnot ok 10 - merge replaces existing output file\n  ---\n  duration_ms: 24.426666\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:166:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:176:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge missing base flag\nok 11 - merge missing base flag\n  ---\n  duration_ms: 23.942208\n  type: 'test'\n  ...\n# Subtest: merge missing patch flag\nok 12 - merge missing patch flag\n  ---\n  duration_ms: 21.929625\n  type: 'test'\n  ...\n# Subtest: merge missing out flag\nok 13 - merge missing out flag\n  ---\n  duration_ms: 24.346\n  type: 'test'\n  ...\n# Subtest: merge repeated base flag\nok 14 - merge repeated base flag\n  ---\n  duration_ms: 23.161333\n  type: 'test'\n  ...\n# Subtest: merge repeated patch flag\nok 15 - merge repeated patch flag\n  ---\n  duration_ms: 22.179833\n  type: 'test'\n  ...\n# Subtest: merge repeated out flag\nok 16 - merge repeated out flag\n  ---\n  duration_ms: 24.230166\n  type: 'test'\n  ...\n# Subtest: merge missing value for flag\nok 17 - merge missing value for flag\n  ---\n  duration_ms: 22.482833\n  type: 'test'\n  ...\n# Subtest: merge extra positional argument\nok 18 - merge extra positional argument\n  ---\n  duration_ms: 23.08475\n  type: 'test'\n  ...\n# Subtest: merge base and patch same path\nok 19 - merge base and patch same path\n  ---\n  duration_ms: 22.95025\n  type: 'test'\n  ...\n# Subtest: merge base and out same path\nok 20 - merge base and out same path\n  ---\n  duration_ms: 23.613458\n  type: 'test'\n  ...\n# Subtest: merge patch and out same path\nok 21 - merge patch and out same path\n  ---\n  duration_ms: 22.026958\n  type: 'test'\n  ...\n# Subtest: merge base with dot dot path\nok 22 - merge base with dot dot path\n  ---\n  duration_ms: 21.532375\n  type: 'test'\n  ...\n# Subtest: merge patch with dot path\nok 23 - merge patch with dot path\n  ---\n  duration_ms: 21.859125\n  type: 'test'\n  ...\n# Subtest: merge base file not found\nnot ok 24 - merge base file not found\n  ---\n  duration_ms: 21.551\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:392:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:400:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge patch file not found\nnot ok 25 - merge patch file not found\n  ---\n  duration_ms: 21.692709\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:408:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:416:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge out parent directory missing\nnot ok 26 - merge out parent directory missing\n  ---\n  duration_ms: 22.296583\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:424:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:433:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base is directory\nnot ok 27 - merge base is directory\n  ---\n  duration_ms: 0.392542\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:441:1'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, open '/tmp/cfg-pkhiGN/basedir/dummy'\"\n  code: 'ENOENT'\n  stack: |-\n    async open (node:internal/fs/promises:639:25)\n    async writeFile (node:internal/fs/promises:1219:14)\n    async TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:447:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge invalid json in base\nnot ok 28 - merge invalid json in base\n  ---\n  duration_ms: 22.828291\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:458:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:467:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge invalid json in patch\nnot ok 29 - merge invalid json in patch\n  ---\n  duration_ms: 22.693708\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:475:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:484:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base json is array not object\nnot ok 30 - merge base json is array not object\n  ---\n  duration_ms: 21.7415\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:492:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:501:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base json is null\nnot ok 31 - merge base json is null\n  ---\n  duration_ms: 21.6725\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:509:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:518:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge patch json is array not object\nnot ok 32 - merge patch json is array not object\n  ---\n  duration_ms: 21.346875\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:526:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:535:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge patch json is string not object\nnot ok 33 - merge patch json is string not object\n  ---\n  duration_ms: 22.59275\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:543:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:552:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge base and patch both invalid json base error first\nnot ok 34 - merge base and patch both invalid json base error first\n  ---\n  duration_ms: 22.566292\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:560:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:569:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge does not modify existing output on usage error\nok 35 - merge does not modify existing output on usage error\n  ---\n  duration_ms: 23.099583\n  type: 'test'\n  ...\n# Subtest: merge does not modify output on io error\nnot ok 36 - merge does not modify output on io error\n  ---\n  duration_ms: 22.769916\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:596:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:606:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge does not modify output on invalid json error\nnot ok 37 - merge does not modify output on invalid json error\n  ---\n  duration_ms: 22.139042\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:614:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:625:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge compact json no extra whitespace\nnot ok 38 - merge compact json no extra whitespace\n  ---\n  duration_ms: 22.376333\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:633:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:642:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge nested object order unconstrained\nnot ok 39 - merge nested object order unconstrained\n  ---\n  duration_ms: 21.729208\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:651:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:660:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 0: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 40 - contract invocation 0: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 26.805542\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: contract invocation 1: [\"merge\",\"--patch\",\"patch.json\",\"--base\",\"base.json\",\"--out\",\"out.json\"]\nnot ok 41 - contract invocation 1: [\"merge\",\"--patch\",\"patch.json\",\"--base\",\"base.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 22.569666\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 2: [\"merge\",\"--out\",\"out.json\",\"--base\",\"base.json\",\"--patch\",\"patch.json\"]\nnot ok 42 - contract invocation 2: [\"merge\",\"--out\",\"out.json\",\"--base\",\"base.json\",\"--patch\",\"patch.json\"]\n  ---\n  duration_ms: 22.699625\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 3: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"--base\",\"base.json\"]\nok 43 - contract invocation 3: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"--base\",\"base.json\"]\n  ---\n  duration_ms: 22.699\n  type: 'test'\n  ...\n# Subtest: contract invocation 4: [\"merge\",\"--base\",\"base.json\"]\nok 44 - contract invocation 4: [\"merge\",\"--base\",\"base.json\"]\n  ---\n  duration_ms: 23.610292\n  type: 'test'\n  ...\n# Subtest: contract invocation 5: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"extra\"]\nok 45 - contract invocation 5: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"extra\"]\n  ---\n  duration_ms: 22.176333\n  type: 'test'\n  ...\n# Subtest: contract invocation 6: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 46 - contract invocation 6: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 22.604209\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 7: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 47 - contract invocation 7: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 23.153041\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 8: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nnot ok 48 - contract invocation 8: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 21.989834\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:9:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    {\"error\":{\"code\":\"USAGE\"}}\n    \n    \n    2 !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/contract.test.mjs:18:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: contract invocation 9: [\"merge\",\"--base\",\".\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nok 49 - contract invocation 9: [\"merge\",\"--base\",\".\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 24.13525\n  type: 'test'\n  ...\n# Subtest: contract invocation 10: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"base.json\",\"--out\",\"out.json\"]\nok 50 - contract invocation 10: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"base.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 23.976792\n  type: 'test'\n  ...\n# Subtest: contract invocation 11: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"base.json\"]\nok 51 - contract invocation 11: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"base.json\"]\n  ---\n  duration_ms: 22.321667\n  type: 'test'\n  ...\n1..51\n# tests 51\n# suites 0\n# pass 20\n# fail 31\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 895.312292\n",
+    "ROUND 2\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: merge with valid base and patch\nok 1 - merge with valid base and patch\n  ---\n  duration_ms: 27.307208\n  type: 'test'\n  ...\n# Subtest: merge with flags in different order\nok 2 - merge with flags in different order\n  ---\n  duration_ms: 24.360166\n  type: 'test'\n  ...\n# Subtest: merge with path containing spaces\nok 3 - merge with path containing spaces\n  ---\n  duration_ms: 24.728042\n  type: 'test'\n  ...\n# Subtest: merge replaces base value wholesale\nok 4 - merge replaces base value wholesale\n  ---\n  duration_ms: 25.713125\n  type: 'test'\n  ...\n# Subtest: merge null value deletes key\nok 5 - merge null value deletes key\n  ---\n  duration_ms: 24.594291\n  type: 'test'\n  ...\n# Subtest: merge with empty patch\nok 6 - merge with empty patch\n  ---\n  duration_ms: 26.265334\n  type: 'test'\n  ...\n# Subtest: merge deletes missing key is no-op\nok 7 - merge deletes missing key is no-op\n  ---\n  duration_ms: 23.493958\n  type: 'test'\n  ...\n# Subtest: merge sorts output keys lexicographically\nok 8 - merge sorts output keys lexicographically\n  ---\n  duration_ms: 22.824958\n  type: 'test'\n  ...\n# Subtest: merge special keys as ordinary data\nok 9 - merge special keys as ordinary data\n  ---\n  duration_ms: 23.608625\n  type: 'test'\n  ...\n# Subtest: merge replaces existing output file\nok 10 - merge replaces existing output file\n  ---\n  duration_ms: 26.191583\n  type: 'test'\n  ...\n# Subtest: merge missing base flag\nok 11 - merge missing base flag\n  ---\n  duration_ms: 21.602166\n  type: 'test'\n  ...\n# Subtest: merge missing patch flag\nok 12 - merge missing patch flag\n  ---\n  duration_ms: 22.260542\n  type: 'test'\n  ...\n# Subtest: merge missing out flag\nok 13 - merge missing out flag\n  ---\n  duration_ms: 24.925417\n  type: 'test'\n  ...\n# Subtest: merge repeated base flag\nok 14 - merge repeated base flag\n  ---\n  duration_ms: 22.911292\n  type: 'test'\n  ...\n# Subtest: merge repeated patch flag\nok 15 - merge repeated patch flag\n  ---\n  duration_ms: 22.986291\n  type: 'test'\n  ...\n# Subtest: merge repeated out flag\nok 16 - merge repeated out flag\n  ---\n  duration_ms: 24.233917\n  type: 'test'\n  ...\n# Subtest: merge missing value for flag\nok 17 - merge missing value for flag\n  ---\n  duration_ms: 24.744917\n  type: 'test'\n  ...\n# Subtest: merge extra positional argument\nok 18 - merge extra positional argument\n  ---\n  duration_ms: 23.20475\n  type: 'test'\n  ...\n# Subtest: merge base and patch same path\nok 19 - merge base and patch same path\n  ---\n  duration_ms: 21.22175\n  type: 'test'\n  ...\n# Subtest: merge base and out same path\nok 20 - merge base and out same path\n  ---\n  duration_ms: 27.467916\n  type: 'test'\n  ...\n# Subtest: merge patch and out same path\nok 21 - merge patch and out same path\n  ---\n  duration_ms: 22.212667\n  type: 'test'\n  ...\n# Subtest: merge base with dot dot path\nnot ok 22 - merge base with dot dot path\n  ---\n  duration_ms: 22.546542\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:360:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:368:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge patch with dot path\nok 23 - merge patch with dot path\n  ---\n  duration_ms: 21.179834\n  type: 'test'\n  ...\n# Subtest: merge base file not found\nok 24 - merge base file not found\n  ---\n  duration_ms: 21.767875\n  type: 'test'\n  ...\n# Subtest: merge patch file not found\nok 25 - merge patch file not found\n  ---\n  duration_ms: 21.842792\n  type: 'test'\n  ...\n# Subtest: merge out parent directory missing\nok 26 - merge out parent directory missing\n  ---\n  duration_ms: 22.117375\n  type: 'test'\n  ...\n# Subtest: merge base is directory\nnot ok 27 - merge base is directory\n  ---\n  duration_ms: 0.334042\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:441:1'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, open '/tmp/cfg-vHqOaK/basedir/dummy'\"\n  code: 'ENOENT'\n  stack: |-\n    async open (node:internal/fs/promises:639:25)\n    async writeFile (node:internal/fs/promises:1219:14)\n    async TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live3-03/tests/acceptance.test.mjs:447:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: merge invalid json in base\nok 28 - merge invalid json in base\n  ---\n  duration_ms: 22.430916\n  type: 'test'\n  ...\n# Subtest: merge invalid json in patch\nok 29 - merge invalid json in patch\n  ---\n  duration_ms: 22.785833\n  type: 'test'\n  ...\n# Subtest: merge base json is array not object\nok 30 - merge base json is array not object\n  ---\n  duration_ms: 23.250375\n  type: 'test'\n  ...\n# Subtest: merge base json is null\nok 31 - merge base json is null\n  ---\n  duration_ms: 27.115417\n  type: 'test'\n  ...\n# Subtest: merge patch json is array not object\nok 32 - merge patch json is array not object\n  ---\n  duration_ms: 22.222375\n  type: 'test'\n  ...\n# Subtest: merge patch json is string not object\nok 33 - merge patch json is string not object\n  ---\n  duration_ms: 21.189333\n  type: 'test'\n  ...\n# Subtest: merge base and patch both invalid json base error first\nok 34 - merge base and patch both invalid json base error first\n  ---\n  duration_ms: 22.803709\n  type: 'test'\n  ...\n# Subtest: merge does not modify existing output on usage error\nok 35 - merge does not modify existing output on usage error\n  ---\n  duration_ms: 22.174792\n  type: 'test'\n  ...\n# Subtest: merge does not modify output on io error\nok 36 - merge does not modify output on io error\n  ---\n  duration_ms: 24.088958\n  type: 'test'\n  ...\n# Subtest: merge does not modify output on invalid json error\nok 37 - merge does not modify output on invalid json error\n  ---\n  duration_ms: 23.214333\n  type: 'test'\n  ...\n# Subtest: merge compact json no extra whitespace\nok 38 - merge compact json no extra whitespace\n  ---\n  duration_ms: 23.250292\n  type: 'test'\n  ...\n# Subtest: merge nested object order unconstrained\nok 39 - merge nested object order unconstrained\n  ---\n  duration_ms: 22.402792\n  type: 'test'\n  ...\n# Subtest: contract invocation 0: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nok 40 - contract invocation 0: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 27.791416\n  type: 'test'\n  ...\n# Subtest: contract invocation 1: [\"merge\",\"--patch\",\"patch.json\",\"--base\",\"base.json\",\"--out\",\"out.json\"]\nok 41 - contract invocation 1: [\"merge\",\"--patch\",\"patch.json\",\"--base\",\"base.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 24.253584\n  type: 'test'\n  ...\n# Subtest: contract invocation 2: [\"merge\",\"--out\",\"out.json\",\"--base\",\"base.json\",\"--patch\",\"patch.json\"]\nok 42 - contract invocation 2: [\"merge\",\"--out\",\"out.json\",\"--base\",\"base.json\",\"--patch\",\"patch.json\"]\n  ---\n  duration_ms: 24.394833\n  type: 'test'\n  ...\n# Subtest: contract invocation 3: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"--base\",\"base.json\"]\nok 43 - contract invocation 3: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"--base\",\"base.json\"]\n  ---\n  duration_ms: 25.916166\n  type: 'test'\n  ...\n# Subtest: contract invocation 4: [\"merge\",\"--base\",\"base.json\"]\nok 44 - contract invocation 4: [\"merge\",\"--base\",\"base.json\"]\n  ---\n  duration_ms: 24.437542\n  type: 'test'\n  ...\n# Subtest: contract invocation 5: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"extra\"]\nok 45 - contract invocation 5: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\",\"extra\"]\n  ---\n  duration_ms: 26.138167\n  type: 'test'\n  ...\n# Subtest: contract invocation 6: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nok 46 - contract invocation 6: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 24.151833\n  type: 'test'\n  ...\n# Subtest: contract invocation 7: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nok 47 - contract invocation 7: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 23.279958\n  type: 'test'\n  ...\n# Subtest: contract invocation 8: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nok 48 - contract invocation 8: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 22.736667\n  type: 'test'\n  ...\n# Subtest: contract invocation 9: [\"merge\",\"--base\",\".\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\nok 49 - contract invocation 9: [\"merge\",\"--base\",\".\",\"--patch\",\"patch.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 23.138792\n  type: 'test'\n  ...\n# Subtest: contract invocation 10: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"base.json\",\"--out\",\"out.json\"]\nok 50 - contract invocation 10: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"base.json\",\"--out\",\"out.json\"]\n  ---\n  duration_ms: 24.2575\n  type: 'test'\n  ...\n# Subtest: contract invocation 11: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"base.json\"]\nok 51 - contract invocation 11: [\"merge\",\"--base\",\"base.json\",\"--patch\",\"patch.json\",\"--out\",\"base.json\"]\n  ---\n  duration_ms: 26.6695\n  type: 'test'\n  ...\n1..51\n# tests 51\n# suites 0\n# pass 49\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 925.314291\n"
+  ],
+  "testSha256": "4e18ce90dc62630b4fc90b9bc7049aa1f8cf27c25831d9627b44bddc104919f9"
+}

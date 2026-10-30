@@ -1,0 +1,138 @@
+{
+  "contract": {
+    "kind": "http",
+    "name": "Versioned KV",
+    "inputMode": "none",
+    "invocations": [],
+    "commands": [],
+    "flags": [],
+    "routes": [
+      "/health",
+      "GET /kv/:key",
+      "PUT /kv/:key",
+      "DELETE /kv/:key"
+    ],
+    "ports": [
+      "3000"
+    ],
+    "exitCodes": [],
+    "formats": [
+      "application/json"
+    ],
+    "requirements": [
+      "Bind to 127.0.0.1",
+      "PORT env default 3000; 0 means OS-assigned port",
+      "Print startup JSON line {\"port\":ACTUAL_PORT} to stdout",
+      "GET /health returns 200 {\"ok\":true}",
+      "All responses use application/json with optional charset",
+      "Process starts empty",
+      "Keys match [a-z][a-z0-9_-]{0,31}",
+      "Invalid keys and unknown paths return 404 NOT_FOUND",
+      "No URL-encoded keys exercised",
+      "GET /kv/:key returns 200 {\"value\":V,\"version\":N} or 404 NOT_FOUND",
+      "PUT /kv/:key accepts exactly {\"value\":V,\"expectedVersion\":N}",
+      "V can be any JSON value including null",
+      "N is integer 0–1,000,000",
+      "Missing keys have version 0",
+      "If N equals current version: create/update key, advance version by one, return {\"value\":V,\"version\":N+1}",
+      "PUT creates returns 201; update returns 200",
+      "If N does not equal current version: return 409 VERSION_CONFLICT without mutation",
+      "Equal values still increment version",
+      "Stored versions above 1,000,000 not exercised",
+      "Updating key never changes another key",
+      "DELETE /kv/:key requires exactly {\"expectedVersion\":N}",
+      "N is integer 1–1,000,000",
+      "Missing key to DELETE: 404 NOT_FOUND",
+      "Wrong existing version on DELETE: 409 VERSION_CONFLICT",
+      "DELETE success: 200 {\"deleted\":true}",
+      "Recreated key starts at version 1; no tombstones",
+      "Return independent JSON data not aliases",
+      "Two concurrent writes with same expectedVersion yield one success and one conflict",
+      "Read never sees partial update",
+      "PUT and DELETE require application/json case-insensitive with optional parameters; otherwise 415 UNSUPPORTED_MEDIA_TYPE",
+      "Empty or malformed JSON: 400 INVALID_JSON",
+      "Invalid shapes, extra keys, or invalid N: 422 INVALID_INPUT",
+      "Errors are exactly {\"error\":{\"code\":\"CODE\"}}",
+      "Validate body before checking existence/version",
+      "Known routes with other methods: 405 METHOD_NOT_ALLOWED",
+      "Routing precedes body validation",
+      "Ignore query strings",
+      "Trailing slashes are different paths",
+      "Diagnostics use stderr",
+      "HEAD, OPTIONS, encoded keys, and bodies over 64 KiB out of scope"
+    ]
+  },
+  "revision": 8,
+  "tasks": [
+    {
+      "id": "planner-0-1",
+      "role": "planner",
+      "round": 0,
+      "status": "done",
+      "contextId": "c8115e83-8548-49ce-aefe-7c397bb34e7a",
+      "loopId": "489f16be-d201-493a-9358-2148f2b70be2"
+    },
+    {
+      "id": "test-writer-0-2",
+      "role": "test-writer",
+      "round": 0,
+      "status": "done",
+      "contextId": "c22f4787-c121-4a0a-9d31-e47e21bf880f",
+      "loopId": "ba2a4bcf-72ef-4d90-8883-056360119c02"
+    },
+    {
+      "id": "builder-domain-0-3",
+      "role": "builder-domain",
+      "round": 0,
+      "status": "done",
+      "contextId": "f3f11d4d-d09c-4cd8-8438-8759f7323ce3",
+      "loopId": "25e7076e-2ab8-45fb-9f48-9676f0b3df52"
+    },
+    {
+      "id": "builder-interface-0-4",
+      "role": "builder-interface",
+      "round": 0,
+      "status": "done",
+      "contextId": "2fc22f07-a14c-4200-b68b-c2102f295324",
+      "loopId": "74798d65-2300-4cc1-9493-5427e57debd5"
+    },
+    {
+      "id": "builder-domain-1-5",
+      "role": "builder-domain",
+      "round": 1,
+      "status": "done",
+      "contextId": "d14bca4f-bcac-4dea-9955-465727b56c99",
+      "loopId": "846b2347-1ab6-4210-ae74-6c00a88a9ecd"
+    },
+    {
+      "id": "builder-interface-1-6",
+      "role": "builder-interface",
+      "round": 1,
+      "status": "done",
+      "contextId": "dad88ec7-de2f-4888-a6ef-bf6b5a82141e",
+      "loopId": "bc5b523a-cbd2-4726-91b9-1af7458c6b76"
+    },
+    {
+      "id": "builder-domain-2-7",
+      "role": "builder-domain",
+      "round": 2,
+      "status": "done",
+      "contextId": "2bf053d2-2314-4eac-baef-f9c709569f45",
+      "loopId": "98ac8ba7-aad5-42ac-b80f-7328e9c57830"
+    },
+    {
+      "id": "builder-interface-2-8",
+      "role": "builder-interface",
+      "round": 2,
+      "status": "done",
+      "contextId": "2151e6e0-73e2-49f1-b12d-a586275f3d32",
+      "loopId": "30a39efe-6ffc-4fab-b66e-c405fca51d69"
+    }
+  ],
+  "diagnostics": [
+    "ROUND 0\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\nsrc/domain.ts(50,45): error TS18046: 'expectedVersion' is of type 'unknown'.\nsrc/domain.ts(50,68): error TS18046: 'expectedVersion' is of type 'unknown'.\nsrc/domain.ts(53,19): error TS2322: Type 'unknown' is not assignable to type 'number'.\nsrc/domain.ts(66,45): error TS18046: 'expectedVersion' is of type 'unknown'.\nsrc/domain.ts(66,68): error TS18046: 'expectedVersion' is of type 'unknown'.\nsrc/domain.ts(69,12): error TS2322: Type 'unknown' is not assignable to type 'number'.\n\nTESTS:\nnot run: build failed",
+    "ROUND 1\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: health endpoint returns ok\nnot ok 1 - health endpoint returns ok\n  ---\n  duration_ms: 3004.495666\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: startup prints port as JSON\nnot ok 2 - startup prints port as JSON\n  ---\n  duration_ms: 3005.976292\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:17:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: GET missing key returns 404 NOT_FOUND\nnot ok 3 - GET missing key returns 404 NOT_FOUND\n  ---\n  duration_ms: 3007.013791\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:30:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with expectedVersion 0 creates key at version 1\nnot ok 4 - PUT with expectedVersion 0 creates key at version 1\n  ---\n  duration_ms: 3003.62425\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:42:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with value null creates key\nnot ok 5 - PUT with value null creates key\n  ---\n  duration_ms: 3004.967042\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:54:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: GET created key returns value and version\nnot ok 6 - GET created key returns value and version\n  ---\n  duration_ms: 3005.89875\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:66:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with wrong expectedVersion returns 409 VERSION_CONFLICT\nnot ok 7 - PUT with wrong expectedVersion returns 409 VERSION_CONFLICT\n  ---\n  duration_ms: 3004.917875\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:79:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with correct expectedVersion updates and increments version\nnot ok 8 - PUT with correct expectedVersion updates and increments version\n  ---\n  duration_ms: 3004.346917\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:92:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT equal value still increments version\nnot ok 9 - PUT equal value still increments version\n  ---\n  duration_ms: 3004.498542\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:105:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n",
+    "ROUND 2\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: health endpoint returns ok\nnot ok 1 - health endpoint returns ok\n  ---\n  duration_ms: 3003.8025\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: startup prints port as JSON\nnot ok 2 - startup prints port as JSON\n  ---\n  duration_ms: 3005.175\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:17:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: GET missing key returns 404 NOT_FOUND\nnot ok 3 - GET missing key returns 404 NOT_FOUND\n  ---\n  duration_ms: 3003.754458\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:30:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with expectedVersion 0 creates key at version 1\nnot ok 4 - PUT with expectedVersion 0 creates key at version 1\n  ---\n  duration_ms: 3002.638083\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:42:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with value null creates key\nnot ok 5 - PUT with value null creates key\n  ---\n  duration_ms: 3003.284792\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:54:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: GET created key returns value and version\nnot ok 6 - GET created key returns value and version\n  ---\n  duration_ms: 3002.849292\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:66:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with wrong expectedVersion returns 409 VERSION_CONFLICT\nnot ok 7 - PUT with wrong expectedVersion returns 409 VERSION_CONFLICT\n  ---\n  duration_ms: 3003.0775\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:79:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT with correct expectedVersion updates and increments version\nnot ok 8 - PUT with correct expectedVersion updates and increments version\n  ---\n  duration_ms: 3002.412333\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:92:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: PUT equal value still increments version\nnot ok 9 - PUT equal value still increments version\n  ---\n  duration_ms: 3003.320625\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-07/tests/acceptance.test.mjs:105:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-07/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n"
+  ],
+  "testSha256": "0835cc4045f94fcab7a5f522f4fe4088b80774ae659d68aff72d698b6f49474c"
+}

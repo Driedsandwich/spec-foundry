@@ -1,0 +1,2 @@
+{"runId":"04c158af-199d-42a9-966f-a1f73b3f5e63","time":"2026-10-30T11:34:35.658Z","actor":"operator","action":"factory.invoke","command":["npm","run","factory","--","docs/prep/practice/specs/04-stock-ledger.md","out/live3-04"],"note":"No mid-run human edits or nudges are supported."}
+{"time":"2026-10-30T11:36:12.186Z","actor":"operator","action":"practice.score","spec":"04"}

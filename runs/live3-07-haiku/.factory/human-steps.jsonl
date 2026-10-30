@@ -1,0 +1,2 @@
+{"runId":"68b07b2a-d6aa-4e77-90c4-5bfecf182b1d","time":"2026-10-30T11:40:19.437Z","actor":"operator","action":"factory.invoke","command":["npm","run","factory","--","docs/prep/practice/specs/07-versioned-kv-api.md","out/live3-07"],"note":"No mid-run human edits or nudges are supported."}
+{"time":"2026-10-30T11:43:15.909Z","actor":"operator","action":"practice.score","spec":"07"}

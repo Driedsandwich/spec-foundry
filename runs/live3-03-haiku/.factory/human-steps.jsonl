@@ -1,0 +1,2 @@
+{"runId":"8c21b669-83c4-48eb-9235-d73d2d037b52","time":"2026-10-30T11:30:24.227Z","actor":"operator","action":"factory.invoke","command":["npm","run","factory","--","docs/prep/practice/specs/03-config-merge.md","out/live3-03"],"note":"No mid-run human edits or nudges are supported."}
+{"time":"2026-10-30T11:34:32.974Z","actor":"operator","action":"practice.score","spec":"03"}

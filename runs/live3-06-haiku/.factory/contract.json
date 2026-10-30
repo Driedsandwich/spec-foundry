@@ -1,0 +1,61 @@
+{
+  "kind": "http",
+  "name": "Task Pages — HTTP API",
+  "inputMode": "none",
+  "invocations": [],
+  "commands": [],
+  "flags": [],
+  "routes": [
+    "/health",
+    "/tasks",
+    "/tasks/:id"
+  ],
+  "ports": [
+    "3000"
+  ],
+  "exitCodes": [],
+  "formats": [
+    "application/json"
+  ],
+  "requirements": [
+    "Bind 127.0.0.1",
+    "Honor PORT environment variable (default 3000)",
+    "0 means OS-assigned port",
+    "Emit startup JSON line {\"port\":ACTUAL_PORT} on stdout",
+    "GET /health returns 200 {\"ok\":true}",
+    "POST /tasks accepts {\"title\":\"...\"} with application/json Content-Type (case-insensitive)",
+    "Title must have 1-80 UTF-16 code units after trimming whitespace",
+    "Successful POST /tasks returns 201 {\"id\":N,\"title\":\"...\"}",
+    "IDs increment only on successful creation",
+    "GET /tasks/:id returns task or 404 {\"error\":{\"code\":\"NOT_FOUND\"}}",
+    "Valid IDs match [1-9][0-9]* and are safe integers",
+    "Malformed IDs return 404 {\"error\":{\"code\":\"NOT_FOUND\"}}",
+    "GET /tasks accepts limit (default 2, range 1-5) and after (default 0, range 0-9007199254740991)",
+    "Query parameters must use canonical unsigned decimal (0 or no leading zeros)",
+    "Reject duplicate parameters with 400 {\"error\":{\"code\":\"INVALID_QUERY\"}}",
+    "Reject unknown parameters with 400 {\"error\":{\"code\":\"INVALID_QUERY\"}}",
+    "Reject invalid parameter values with 400 {\"error\":{\"code\":\"INVALID_QUERY\"}}",
+    "GET /tasks returns {\"items\":[...],\"nextAfter\":N} ascending by ID",
+    "nextAfter is last returned ID if more eligible tasks exist; otherwise null",
+    "Empty page has nextAfter null",
+    "after need not name existing task",
+    "New tasks appear on subsequent requests",
+    "Query strings on other routes are ignored",
+    "POST /tasks without application/json returns 415 {\"error\":{\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}}",
+    "POST /tasks with malformed JSON returns 400 {\"error\":{\"code\":\"INVALID_JSON\"}}",
+    "POST /tasks with empty JSON body returns 400 {\"error\":{\"code\":\"INVALID_JSON\"}}",
+    "POST /tasks with invalid shape returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+    "POST /tasks with extra fields returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+    "POST /tasks with invalid title returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+    "POST /tasks with empty/whitespace-only title returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+    "Known routes with unsupported methods return 405 {\"error\":{\"code\":\"METHOD_NOT_ALLOWED\"}}",
+    "Unknown paths return 404 {\"error\":{\"code\":\"NOT_FOUND\"}}",
+    "/tasks/ is unknown (returns 404)",
+    "Route selection precedes body validation",
+    "All error responses use {\"error\":{\"code\":\"CODE\"}} format",
+    "Fresh process means empty state and next ID 1",
+    "No persistence required",
+    "JSON responses allow charset in Content-Type",
+    "Body field key order and whitespace do not matter"
+  ]
+}

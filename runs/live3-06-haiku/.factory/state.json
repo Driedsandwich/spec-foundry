@@ -1,0 +1,144 @@
+{
+  "contract": {
+    "kind": "http",
+    "name": "Task Pages — HTTP API",
+    "inputMode": "none",
+    "invocations": [],
+    "commands": [],
+    "flags": [],
+    "routes": [
+      "/health",
+      "/tasks",
+      "/tasks/:id"
+    ],
+    "ports": [
+      "3000"
+    ],
+    "exitCodes": [],
+    "formats": [
+      "application/json"
+    ],
+    "requirements": [
+      "Bind 127.0.0.1",
+      "Honor PORT environment variable (default 3000)",
+      "0 means OS-assigned port",
+      "Emit startup JSON line {\"port\":ACTUAL_PORT} on stdout",
+      "GET /health returns 200 {\"ok\":true}",
+      "POST /tasks accepts {\"title\":\"...\"} with application/json Content-Type (case-insensitive)",
+      "Title must have 1-80 UTF-16 code units after trimming whitespace",
+      "Successful POST /tasks returns 201 {\"id\":N,\"title\":\"...\"}",
+      "IDs increment only on successful creation",
+      "GET /tasks/:id returns task or 404 {\"error\":{\"code\":\"NOT_FOUND\"}}",
+      "Valid IDs match [1-9][0-9]* and are safe integers",
+      "Malformed IDs return 404 {\"error\":{\"code\":\"NOT_FOUND\"}}",
+      "GET /tasks accepts limit (default 2, range 1-5) and after (default 0, range 0-9007199254740991)",
+      "Query parameters must use canonical unsigned decimal (0 or no leading zeros)",
+      "Reject duplicate parameters with 400 {\"error\":{\"code\":\"INVALID_QUERY\"}}",
+      "Reject unknown parameters with 400 {\"error\":{\"code\":\"INVALID_QUERY\"}}",
+      "Reject invalid parameter values with 400 {\"error\":{\"code\":\"INVALID_QUERY\"}}",
+      "GET /tasks returns {\"items\":[...],\"nextAfter\":N} ascending by ID",
+      "nextAfter is last returned ID if more eligible tasks exist; otherwise null",
+      "Empty page has nextAfter null",
+      "after need not name existing task",
+      "New tasks appear on subsequent requests",
+      "Query strings on other routes are ignored",
+      "POST /tasks without application/json returns 415 {\"error\":{\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}}",
+      "POST /tasks with malformed JSON returns 400 {\"error\":{\"code\":\"INVALID_JSON\"}}",
+      "POST /tasks with empty JSON body returns 400 {\"error\":{\"code\":\"INVALID_JSON\"}}",
+      "POST /tasks with invalid shape returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+      "POST /tasks with extra fields returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+      "POST /tasks with invalid title returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+      "POST /tasks with empty/whitespace-only title returns 422 {\"error\":{\"code\":\"INVALID_INPUT\"}}",
+      "Known routes with unsupported methods return 405 {\"error\":{\"code\":\"METHOD_NOT_ALLOWED\"}}",
+      "Unknown paths return 404 {\"error\":{\"code\":\"NOT_FOUND\"}}",
+      "/tasks/ is unknown (returns 404)",
+      "Route selection precedes body validation",
+      "All error responses use {\"error\":{\"code\":\"CODE\"}} format",
+      "Fresh process means empty state and next ID 1",
+      "No persistence required",
+      "JSON responses allow charset in Content-Type",
+      "Body field key order and whitespace do not matter"
+    ]
+  },
+  "revision": 9,
+  "tasks": [
+    {
+      "id": "planner-0-1",
+      "role": "planner",
+      "round": 0,
+      "status": "done",
+      "contextId": "af0f5cde-365f-46d0-a5d7-8359955e9053",
+      "loopId": "d420bbcc-dd9f-4828-a782-981c8ad4aadd"
+    },
+    {
+      "id": "test-writer-0-2",
+      "role": "test-writer",
+      "round": 0,
+      "status": "done",
+      "contextId": "f90fc283-7a4c-4fd4-9a67-a3e09f571f41",
+      "loopId": "c3ce742b-6100-4fd2-bf78-8aabb6d3b559"
+    },
+    {
+      "id": "builder-domain-0-3",
+      "role": "builder-domain",
+      "round": 0,
+      "status": "done",
+      "contextId": "a9405da0-4607-44bc-8464-ba99f5fcd0dd",
+      "loopId": "ce5b1f45-2461-46c9-a260-e3e3822bd2be"
+    },
+    {
+      "id": "builder-interface-0-4",
+      "role": "builder-interface",
+      "round": 0,
+      "status": "done",
+      "contextId": "66471beb-d77d-4d0a-92b9-596387482a19",
+      "loopId": "bca99c80-c2f8-4a21-8e9d-493ae3858b82"
+    },
+    {
+      "id": "test-writer-1-5",
+      "role": "test-writer",
+      "round": 1,
+      "status": "done",
+      "contextId": "62719ea2-8671-4877-82a6-36aefe807513",
+      "loopId": "5a6f33fb-7324-42ff-b783-2a211958da6f"
+    },
+    {
+      "id": "builder-domain-1-6",
+      "role": "builder-domain",
+      "round": 1,
+      "status": "done",
+      "contextId": "15b3fa09-0314-45e2-8e53-2045e997b406",
+      "loopId": "a2a1209d-d4ae-48e5-a24e-9fcd9bc9bfde"
+    },
+    {
+      "id": "builder-interface-1-7",
+      "role": "builder-interface",
+      "round": 1,
+      "status": "done",
+      "contextId": "a258ff96-5fc0-4e83-899d-81dda89d8c71",
+      "loopId": "f335b71b-7a8b-4071-bc72-4929a81769bf"
+    },
+    {
+      "id": "builder-domain-2-8",
+      "role": "builder-domain",
+      "round": 2,
+      "status": "done",
+      "contextId": "74f03964-7169-4d6c-a855-a017540a68e9",
+      "loopId": "0d66ed4f-9930-4db6-bce2-f81e311ea2db"
+    },
+    {
+      "id": "builder-interface-2-9",
+      "role": "builder-interface",
+      "round": 2,
+      "status": "done",
+      "contextId": "1652d319-b457-45ef-9b15-8845bcb4ceca",
+      "loopId": "925b8f14-c4e8-48b6-bce7-d7573d249797"
+    }
+  ],
+  "diagnostics": [
+    "ROUND 0\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\nsrc/domain.ts(169,34): error TS1005: ',' expected.\n\nTESTS:\nnot run: build failed",
+    "ROUND 1\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: Health check returns 200 with ok:true\nnot ok 1 - Health check returns 200 with ok:true\n  ---\n  duration_ms: 3002.768959\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:26:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks with minimal valid input returns 201 with id and title\nnot ok 2 - POST /tasks with minimal valid input returns 201 with id and title\n  ---\n  duration_ms: 3003.223833\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks trims whitespace from title\nnot ok 3 - POST /tasks trims whitespace from title\n  ---\n  duration_ms: 3002.636416\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:47:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks rejects title shorter than 1 code unit with 422\nnot ok 4 - POST /tasks rejects title shorter than 1 code unit with 422\n  ---\n  duration_ms: 3002.943834\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:57:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks rejects title longer than 80 code units with 422\nnot ok 5 - POST /tasks rejects title longer than 80 code units with 422\n  ---\n  duration_ms: 3003.912375\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:67:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks increments IDs sequentially\nnot ok 6 - POST /tasks increments IDs sequentially\n  ---\n  duration_ms: 3002.125625\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:78:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks with invalid JSON returns 400 INVALID_JSON\nnot ok 7 - POST /tasks with invalid JSON returns 400 INVALID_JSON\n  ---\n  duration_ms: 3003.147584\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:91:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks without Content-Type returns 415 UNSUPPORTED_MEDIA_TYPE\nnot ok 8 - POST /tasks without Content-Type returns 415 UNSUPPORTED_MEDIA_TYPE\n  ---\n  duration_ms: 3003.866334\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:101:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks with extra fields returns 422 INVALID_INPUT\nnot ok 9 - POST /tasks with extra fields returns 422 INVALID_INPUT\n  ---\n  duration_ms: 3002.125\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:111:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n",
+    "ROUND 2\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: Health check returns 200 with ok:true\nnot ok 1 - Health check returns 200 with ok:true\n  ---\n  duration_ms: 3004.211583\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:26:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks with minimal valid input returns 201 with id and title\nnot ok 2 - POST /tasks with minimal valid input returns 201 with id and title\n  ---\n  duration_ms: 3010.90875\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks trims whitespace from title\nnot ok 3 - POST /tasks trims whitespace from title\n  ---\n  duration_ms: 3002.476208\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:47:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks rejects title shorter than 1 code unit with 422\nnot ok 4 - POST /tasks rejects title shorter than 1 code unit with 422\n  ---\n  duration_ms: 3002.822666\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:57:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks rejects title longer than 80 code units with 422\nnot ok 5 - POST /tasks rejects title longer than 80 code units with 422\n  ---\n  duration_ms: 3003.768542\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:67:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks increments IDs sequentially\nnot ok 6 - POST /tasks increments IDs sequentially\n  ---\n  duration_ms: 3002.822834\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:78:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks with invalid JSON returns 400 INVALID_JSON\nnot ok 7 - POST /tasks with invalid JSON returns 400 INVALID_JSON\n  ---\n  duration_ms: 3003.5965\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:91:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks without Content-Type returns 415 UNSUPPORTED_MEDIA_TYPE\nnot ok 8 - POST /tasks without Content-Type returns 415 UNSUPPORTED_MEDIA_TYPE\n  ---\n  duration_ms: 3002.73875\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:101:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n# Subtest: POST /tasks with extra fields returns 422 INVALID_INPUT\nnot ok 9 - POST /tasks with extra fields returns 422 INVALID_INPUT\n  ---\n  duration_ms: 3004.725292\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live3-06/tests/acceptance.test.mjs:111:1'\n  failureType: 'testCodeFailure'\n  error: 'CLI timeout'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Timeout._onTimeout (file://<repo-root>/spec-foundry/out/live3-06/tests/helpers.mjs:10:68)\n    listOnTimeout (node:internal/timers:585:17)\n    process.processTimers (node:internal/timers:521:7)\n  ...\n"
+  ],
+  "testSha256": "9f5de2148383466c364db600eddc248a23abbac101293d2af4bf3deb1c509fff"
+}

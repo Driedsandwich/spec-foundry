@@ -1,0 +1,2 @@
+{"runId":"aeeb1c4b-41e7-4612-bdaa-40d62e4cc0cb","time":"2026-10-30T11:36:15.065Z","actor":"operator","action":"factory.invoke","command":["npm","run","factory","--","docs/prep/practice/specs/06-task-pages-api.md","out/live3-06"],"note":"No mid-run human edits or nudges are supported."}
+{"time":"2026-10-30T11:40:17.014Z","actor":"operator","action":"practice.score","spec":"06"}

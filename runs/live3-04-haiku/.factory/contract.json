@@ -1,0 +1,246 @@
+{
+  "kind": "cli",
+  "name": "stock",
+  "inputMode": "files",
+  "invocations": [
+    {
+      "args": [
+        "stock",
+        "--file",
+        "inventory.json",
+        "list"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "inventory.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "inventory.json",
+        "adjust",
+        "SKU1",
+        "2",
+        "--key",
+        "k1"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "inventory.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "inventory.json",
+        "adjust",
+        "SKU1",
+        "2",
+        "--key",
+        "k1"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "inventory.json",
+          "content": "{\"operations\":{\"k1\":{\"sku\":\"SKU1\",\"delta\":2,\"quantity\":2}},\"items\":{\"SKU1\":2}}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "inventory.json",
+        "list"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "inventory.json",
+          "content": "{\"operations\":{\"k1\":{\"sku\":\"SKU1\",\"delta\":2,\"quantity\":2}},\"items\":{\"SKU1\":2}}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "inventory.json",
+        "adjust",
+        "A",
+        "-5",
+        "--key",
+        "k2"
+      ],
+      "input": "",
+      "code": 5,
+      "files": [
+        {
+          "path": "inventory.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "inventory.json",
+        "adjust",
+        "A",
+        "10001",
+        "--key",
+        "k3"
+      ],
+      "input": "",
+      "code": 5,
+      "files": [
+        {
+          "path": "inventory.json",
+          "content": "{}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "inventory.json",
+        "adjust",
+        "A",
+        "2",
+        "--key",
+        "k1"
+      ],
+      "input": "",
+      "code": 5,
+      "files": [
+        {
+          "path": "inventory.json",
+          "content": "{\"operations\":{\"k1\":{\"sku\":\"B\",\"delta\":2,\"quantity\":2}},\"items\":{\"B\":2}}"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "nonexistent.json",
+        "list"
+      ],
+      "input": "",
+      "code": 0,
+      "files": []
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "bad.json",
+        "list"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "bad.json",
+          "content": "not json"
+        }
+      ]
+    },
+    {
+      "args": [
+        "stock",
+        "--file"
+      ],
+      "input": "",
+      "code": 2,
+      "files": []
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "f.json",
+        "adjust",
+        "a1B",
+        "2",
+        "--key",
+        "k1"
+      ],
+      "input": "",
+      "code": 2,
+      "files": []
+    },
+    {
+      "args": [
+        "stock",
+        "--file",
+        "f.json",
+        "adjust",
+        "SKU1",
+        "0",
+        "--key",
+        "k1"
+      ],
+      "input": "",
+      "code": 2,
+      "files": []
+    }
+  ],
+  "commands": [
+    "stock",
+    "list",
+    "adjust"
+  ],
+  "flags": [
+    "--file",
+    "--key"
+  ],
+  "routes": [],
+  "ports": [],
+  "exitCodes": [
+    "0",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "formats": [
+    "JSON"
+  ],
+  "requirements": [
+    "Argument order fixed: stock --file PATH COMMAND [...OPTIONS]",
+    "PATH required and non-empty string",
+    "Command: list or adjust",
+    "adjust requires SKU matching [A-Z][A-Z0-9_-]{0,15}",
+    "adjust requires DELTA matching -?[1-9][0-9]* with absolute value ≤1000",
+    "adjust requires --key KEY matching [A-Za-z0-9_-]{1,32}",
+    "Invalid invocation exits 2 with USAGE error before file access",
+    "Missing file treated as empty inventory, no file created by list",
+    "Corrupt/invalid storage exits 3 with CORRUPT_STORE error",
+    "Read/write/IO failures exit 4 with IO_ERROR error",
+    "Adjustment producing quantity <0 or >10000 exits 5 with OUT_OF_RANGE error, no mutation",
+    "Successful adjustment persists key, SKU, delta, quantity atomically",
+    "Replay same key with same SKU and delta returns original result with replayed:true",
+    "Reuse key with different SKU or delta exits 5 with IDEMPOTENCY_CONFLICT error, no mutation",
+    "list returns {\"items\":[{\"sku\":\"SKU\",\"quantity\":N},...]} sorted by ASCII SKU",
+    "list includes touched SKUs with quantity 0, omits never-seen SKUs",
+    "All success outputs are compact JSON plus LF on stdout, empty stderr",
+    "All failure outputs are {\"error\":{\"code\":\"CODE\"}} plus LF on stderr, empty stdout"
+  ]
+}

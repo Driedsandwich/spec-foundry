@@ -1,0 +1,11 @@
+{
+  "spec": "04-stock-ledger.test.mjs",
+  "mode": "live",
+  "buildPassed": true,
+  "tests": 5,
+  "passed": 4,
+  "failed": 1,
+  "skipped": 0,
+  "success": false,
+  "time": "2026-10-30T11:36:13.683Z"
+}

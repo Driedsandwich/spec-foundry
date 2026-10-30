@@ -1,0 +1,14 @@
+{
+  "runId": "68b07b2a-d6aa-4e77-90c4-5bfecf182b1d",
+  "mode": "live",
+  "status": "partial",
+  "buildable": true,
+  "testsPassed": false,
+  "repairRounds": 2,
+  "providerCalls": 8,
+  "peakRequests": 3,
+  "estimatedSpentUsd": 0.126087,
+  "costBasis": "configured rates; unknown attempts retain a reservation; not a billing total",
+  "outdir": "<repo-root>/spec-foundry/out/live3-07",
+  "error": "Repair limit reached; see diagnostics. Output has not passed its generated acceptance tests."
+}
