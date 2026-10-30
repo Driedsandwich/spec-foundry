@@ -2,28 +2,42 @@
 
 ## What works
 
-One-command TypeScript factory; Mozaik 4.1.0; shared contract/task/artifact state; concurrent spec-only test writer and two builders; enforced file ownership; real loop IDs and overlap reporting; bounded build/test repairs; buildable rollback; unchanged practice-test scoring; human-step logging; concurrency/RPM/retry limits, call budget, estimated-dollar admission stop and timeouts.
+The factory uses Mozaik 4.1.0 with a pinned lockfile, shared state, a planner, a spec-only test writer and two concurrent builders. It writes traces, enforces artifact ownership, runs builds/tests, bounds retries and cost admission, and retains a buildable snapshot on failed repairs. Outputs reuse the installed toolchain without reinstalling dependencies. `npm run hidden -- <spec.md>` writes `hidden/<spec name>/` and appends human-step records; existing output is preserved.
 
-Mock CLI and API outputs pass their generated tests and Number Stats (4/4) / Temperature Converter (3/3) prep suites. Offline tests cover concurrent loops, behavior/compiler repairs, malformed output, permanent failure, budgets, request limits and live request mapping. Strict TypeScript compilation includes library checking.
+The recorded live failure is now an offline regression. The planner supplies input mode and concrete CLI argument examples. Test helper misuse is returned to the test writer before freezing assertions. Builders receive implementation failures afterwards. File-only smoke tests keep stdin open. Provider failures record HTTP status and sanitized error bodies. Offline transport tests cover both registered Claude models, all task schemas, successful responses and errors.
 
-## What is mocked or unverified
+## What failed live and what is mocked
 
-All generation results produced so far are **mock**. Only two exact fixture specs are supported. Mock token counts and repair answers are synthetic; $0 reflects no provider calls. Runtime coordination, builds, assertions, failure detection and rollback are real. Unseen specs require live mode. No live calls or hidden-task results were produced. The six other practice specs have not been generated or scored successfully.
+**`runs/live-1` is a real live run that failed.** Gemini generated the Sales Report project in about 23 seconds at an estimated $0.0260918. It built but passed 0/5 practice tests and exhausted two repair rounds. The argument parser omitted the command from its length check; all valid calls returned `USAGE`. Generated tests also omitted `await`, and the integrator sent those test defects only to builders. The original recording remains unchanged. See the per-test diagnosis in [README.md](README.md#real-live-run-1-failed-preserved-as-evidence).
+
+The regression reproduces 0/5 from the saved output and then reaches 5/5 using **predetermined mock repair answers**. This is not evidence of live recovery. Normal mock mode still supports only the unchanged Number Stats and Temperature Converter fixture specs. Mock token counts and repairs are synthetic; runtime coordination, compilation, assertions and rollback are real. The existing API integration suite requires loopback sockets; its prior fixture result is not a new verification result for this revision.
+
+No provider calls were made for this revision. Anthropic request serialization and response parsing passed offline SDK transport tests; live API acceptance and coding quality remain unverified. Gemini HTTP 429 was reported for the rerun attempt. No hidden-task results or successful live reruns are claimed.
+
+Verification for this revision: `npm run build` passed. `npm test` reported **28 passed, 1 failed, 0 skipped**; the HTTP integration failure was `listen EPERM` on loopback, so a complete green run is still pending. That test was not weakened or skipped. The recorded-output regression reproduced 0/5 and then passed 5/5 after mock repair. A real `npm run hidden -- <fixture-spec.md>` in a temporary checkout passed and logged both invocation and outcome; a duplicate invocation was refused without changing its output.
 
 ## Run live
 
-Install Node 22+ and run `npm ci`. Copy `.env.example` to `.env`; set `FACTORY_MODE=live`, provider/key and both current USD-per-million token prices. Use `GEMINI_API_KEY` with `FACTORY_PROVIDER=gemini` or `ANTHROPIC_API_KEY` with `anthropic`. Source it with `set -a; . ./.env; set +a`, then:
+Use Node 22+ and the installed dependencies. Copy `.env.example` to `.env`; set `FACTORY_MODE=live`, `FACTORY_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, and both current USD-per-million token rates for the selected model. Keep credentials out of Git. Source the file explicitly:
 
 ```sh
-npm run factory -- docs/prep/practice/specs/02-sales-report.md out/live-sales-1
-npm run trace -- out/live-sales-1/.factory/trace.jsonl
-npm run score -- 02 out/live-sales-1
+set -a
+. ./.env
+set +a
+FACTORY_MODEL=claude-haiku-4-5 npm run factory -- docs/prep/practice/specs/02-sales-report.md out/live-sales-2
+npm run trace -- out/live-sales-2/.factory/trace.jsonl
+npm run score -- 02 out/live-sales-2
+# Alternative: FACTORY_MODEL=claude-sonnet-5-5 (update rates accordingly).
+# For an unseen spec, once live mode is configured:
+npm run hidden -- path/to/unseen-spec.md
 ```
 
-Provider defaults are `gemini-3.5-flash-lite` and `claude-haiku-4-5`; omit `FACTORY_MODEL` to select the default. Start with the existing 24-call / $2 estimated admission limits. Preserve traces and log human changes using `npm run human -- HUMAN_STEPS.jsonl "description"`. Fix the factory between attempts, never generated source. Read the README's cost/cancellation limits.
+Anthropic defaults to `claude-haiku-4-5` when `FACTORY_MODEL` is unset. Gemini remains the default provider with `gemini-3.5-flash-lite` and `GEMINI_API_KEY`. Start with the existing 24-call / $2 estimated admission limits. SDK-internal retries are outside wrapper counters; the budget is not an invoice ceiling. Inspect `provider.attempt` rows for `httpStatus` and `errorBody` when a call fails.
+
+Log human fixes, retry decisions and submission actions using `npm run human -- HUMAN_STEPS.jsonl "description"`. Fix the factory between attempts, never the generated source. Hidden output names cannot be overwritten; preserve and log any prior attempt before rerunning the same spec. No commit or push is performed by the hidden command.
 
 ## Next three improvements, by scoring impact
 
-1. **Validate live generation against all eight practice suites (hidden task: 35).** Start with specs 02–04 and 06–08, retain independent scores and tune contract/builder prompts from observed failures. Validate both provider schema paths with small real requests before the hidden window. Mock success cannot answer this largest unknown.
-2. **Target repairs and resolve interface disagreements (architecture: 25; autonomy: 15).** Add a reviewer to classify diagnostics into domain, transport or contract defects and route minimal tasks. Preserve spec-only tests and frozen assertions. Add coverage for persistence and stateful API transitions.
-3. **Improve execution containment and evidence (transparency: 15; autonomy: 15; README: 10).** Persist failed candidates and resumable tasks, reconcile provider usage/prices including SDK retries, and execute generated code in a disposable sandbox. Add a compact timeline and submission bundle with source hashes and human-step ledger.
+1. **Run Anthropic on Sales Report, then the remaining practice specs (hidden task: 35).** Keep real traces and independent scores. Validate schema acceptance and whether the model actually repairs the reproduced defects. Successful offline replay cannot establish unseen-task performance.
+2. **Expand spec-derived behavioral coverage and repair diagnosis (architecture: 25; autonomy: 15).** Exercise persistence, precedence and stateful API transitions. Detect additional test-runtime defects without letting builders weaken assertions, and resolve contract disagreements against the original spec.
+3. **Strengthen containment and submission evidence (transparency: 15; autonomy: 15; README: 10).** Run generated code in a disposable sandbox, account for SDK-internal retries, and retain failed source candidates with a compact task timeline. Keep the hidden-command and human-step workflow small enough for the submission window.

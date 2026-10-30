@@ -1,9 +1,11 @@
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 
-export function cli(args, input = '') {
+// Always await cli(), including invocations expected to fail.
+export function cli(args, input = '', options = {}) {
   return new Promise((resolveResult, reject) => {
-    const child = spawn(process.execPath, [resolve('dist/main.js'), ...args], { stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, [resolve('dist/main.js'), ...args], { cwd: options.cwd,
+      stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '', stderr = '';
     const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error('CLI timeout')); }, 3000);
     child.stdout.setEncoding('utf8').on('data', x => stdout += x);
@@ -11,7 +13,8 @@ export function cli(args, input = '') {
     child.stdin.on('error', e => { if (e.code !== 'EPIPE') reject(e); });
     child.on('error', e => { clearTimeout(timer); reject(e); });
     child.on('close', (code, signal) => { clearTimeout(timer); resolveResult({ code, signal, stdout, stderr }); });
-    child.stdin.end(input);
+    if (options.keepStdinOpen) { if (input) child.stdin.write(input); }
+    else child.stdin.end(input);
   });
 }
 

@@ -30,6 +30,8 @@ export class MockRunner implements InferenceRunner {
       let answer: unknown;
       if (task.role === 'planner') {
         const contract: Contract = { kind, name: fixture,
+          inputMode: kind === 'cli' ? 'stdin' : 'none',
+          invocations: kind === 'cli' ? [{ args: ['stats'], input: '[1,2]', files: [], code: 0 }] : [],
           commands: kind === 'cli' ? ['stats reads UTF-8 stdin; validate arguments before stdin'] : [],
           flags: kind === 'cli' ? ['--pretty exactly once; no other arguments'] : [],
           routes: kind === 'http' ? ['GET /health', 'POST /convert', '405 known path wrong method; 404 unknown; ignore queries'] : [],

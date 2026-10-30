@@ -1,4 +1,4 @@
-import type { Kind } from './types.js';
+import type { Kind, Contract } from './types.js';
 
 export const cliProtocol = `export interface CliResult { code: number; stdout: string; stderr: string }
 `;
@@ -21,6 +21,7 @@ else {
   finish(await execute(args, input));
 }
 `;
+export const fileCliMain = cliMain.replace("let input = ''; process.stdin.setEncoding('utf8');\n  for await (const chunk of process.stdin) input += chunk;", "const input = ''; // File-only commands must not wait for stdin EOF.");
 export const httpMain = `import { createServer } from 'node:http';
 import { handle } from './domain.js';
 const port = Number(process.env.PORT ?? 3000);
@@ -44,7 +45,7 @@ server.listen(port, '127.0.0.1', () => {
 process.on('SIGTERM', () => { server.close(); });
 `;
 
-export function template(kind: Kind): Record<string, string> {
+export function template(kind: Kind, inputMode: Contract['inputMode'] = 'stdin'): Record<string, string> {
   return {
     'package.json': JSON.stringify({ name: 'factory-output', version: '1.0.0', private: true, type: 'module',
       engines: { node: '>=22' }, scripts: { build: 'tsc -p tsconfig.json', start: 'node dist/main.js',
@@ -55,7 +56,7 @@ export function template(kind: Kind): Record<string, string> {
       outDir: 'dist', rootDir: 'src', types: ['node'] }, include: ['src/**/*.ts'] }, null, 2) + '\n',
     '.gitignore': 'node_modules/\ndist/\n',
     'src/protocol.ts': kind === 'cli' ? cliProtocol : httpProtocol,
-    'src/main.ts': kind === 'cli' ? cliMain : httpMain,
+    'src/main.ts': kind === 'cli' ? (inputMode === 'stdin' ? cliMain : fileCliMain) : httpMain,
     'src/domain.ts': kind === 'cli' ? `import type { CliResult } from './protocol.js';
 export function validateArgs(_args: string[]): CliResult | null { return null; }
 export async function execute(_args: string[], _input: string): Promise<CliResult> {
@@ -69,8 +70,8 @@ export async function handle(_req: ApiRequest): Promise<ApiResult> {
   };
 }
 
-export function moduleBoundary(kind: Kind): string {
+export function moduleBoundary(kind: Kind, inputMode: Contract['inputMode'] = 'stdin'): string {
   return kind === 'cli' ?
-    'src/domain.ts exports validateArgs(args: string[]): CliResult | null and async execute(args: string[], input: string): Promise<CliResult>. src/main.ts validates arguments BEFORE reading stdin, then collects UTF-8 stdin, calls execute, writes result.stdout/stderr exactly and sets exit code. Domain may use node:fs for spec-required files.' :
+    `src/domain.ts exports validateArgs(args: string[]): CliResult | null and async execute(args: string[], input: string): Promise<CliResult>. args is process.argv.slice(2), INCLUDING the command token: count every command, flag and value. src/main.ts validates arguments first, ${inputMode === 'stdin' ? 'then collects UTF-8 stdin' : 'NEVER reads or waits for stdin; passes empty input'}, calls execute, writes result.stdout/stderr exactly and sets exit code. Domain may use node:fs for spec-required files. Do not reject values allowed by the spec or add restrictions (for example negative zero) not present in it.` :
     'src/domain.ts exports async handle(req: ApiRequest): Promise<ApiResult>. It owns routing, validation and state. src/main.ts owns node:http transport, PORT, bind address, ready line, body collection and JSON response serialization. Preserve headers and raw URL; domain handles routing precedence.';
 }

@@ -9,6 +9,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test --test-concurrency=1 test/*.test.mjs",
     "factory": "npm run build --silent && node dist/cli.js",
+    "hidden": "node scripts/hidden.mjs",
     "score": "node scripts/score.mjs",
     "trace": "node scripts/trace.mjs",
     "human": "node scripts/human.mjs"

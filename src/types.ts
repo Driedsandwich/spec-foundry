@@ -5,6 +5,8 @@ export type Role = 'planner' | 'test-writer' | 'builder-domain' | 'builder-inter
 export interface Contract {
   kind: Kind; name: string; commands: string[]; flags: string[]; routes: string[];
   ports: string[]; exitCodes: string[]; formats: string[]; requirements: string[];
+  inputMode: 'stdin' | 'files' | 'none';
+  invocations: { args: string[]; input: string; files: { path: string; content: string }[]; code: number }[];
 }
 export interface Task {
   id: string; role: Role; round: number; prompt: string;
@@ -30,6 +32,21 @@ export function validateContract(value: unknown): Contract {
     if (!Array.isArray(v[field]) || !(v[field] as unknown[]).every(x => typeof x === 'string')) {
       throw new Error(`Contract ${field} must be a string array`);
     }
+  }
+  if (!['stdin', 'files', 'none'].includes(String(v.inputMode)) || !Array.isArray(v.invocations)) {
+    throw new Error('Contract needs inputMode (stdin/files/none) and concrete invocations');
+  }
+  for (const example of v.invocations) {
+    if (!example || !Array.isArray(example.args) || !example.args.every((s: unknown) => typeof s === 'string') ||
+        typeof example.input !== 'string' || !Number.isInteger(example.code) || example.code < 0 || example.code > 255 ||
+        !Array.isArray(example.files) || !example.files.every((f: { path?: unknown; content?: unknown }) =>
+          f && typeof f.path === 'string' && /^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_ .-]+$/.test(f.path) &&
+          !f.path.split('/').some(p => p === '.' || p === '..') && typeof f.content === 'string')) {
+      throw new Error('Invalid contract invocation: use exact argv tokens, integer exit code, and relative scratch file paths');
+    }
+  }
+  if (v.kind === 'cli' && !v.invocations.some(e => e.code === 0)) {
+    throw new Error('CLI contract must include a concrete successful invocation, including the command token');
   }
   return v as unknown as Contract;
 }

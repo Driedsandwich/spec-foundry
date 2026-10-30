@@ -1,0 +1,14 @@
+{
+  "runId": "ddfab905-85d8-4ee3-ad4f-367e814aa913",
+  "mode": "live",
+  "status": "partial",
+  "buildable": true,
+  "testsPassed": false,
+  "repairRounds": 2,
+  "providerCalls": 8,
+  "peakRequests": 3,
+  "estimatedSpentUsd": 0.12443499999999999,
+  "costBasis": "configured rates; unknown attempts retain a reservation; not a billing total",
+  "outdir": "<repo-root>/spec-foundry/out/live-sales-2",
+  "error": "Repair limit reached; see diagnostics. Output has not passed its generated acceptance tests."
+}

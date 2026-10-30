@@ -1,0 +1,410 @@
+{
+  "contract": {
+    "kind": "cli",
+    "name": "Sales Report",
+    "inputMode": "files",
+    "invocations": [
+      {
+        "args": [
+          "report",
+          "--input",
+          "sales.jsonl"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "sales.jsonl",
+            "content": "{\"sku\":\"B\",\"qty\":3}\n{\"sku\":\"A\",\"qty\":3}\n{\"sku\":\"B\",\"qty\":-1}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "sales.jsonl",
+          "--min-total",
+          "2"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "sales.jsonl",
+            "content": "{\"sku\":\"B\",\"qty\":3}\n{\"sku\":\"A\",\"qty\":3}\n{\"sku\":\"B\",\"qty\":-1}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--min-total",
+          "1",
+          "--input",
+          "empty.jsonl"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "empty.jsonl",
+            "content": ""
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "whitespace.jsonl"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "whitespace.jsonl",
+            "content": "   \n\t\n{\"sku\":\"A\",\"qty\":5}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "crlf.jsonl"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "crlf.jsonl",
+            "content": "{\"sku\":\"X\",\"qty\":1}\r\n{\"sku\":\"Y\",\"qty\":2}\r\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "nonexistent.jsonl"
+        ],
+        "input": "",
+        "code": 4,
+        "files": []
+      },
+      {
+        "args": [
+          "report",
+          "--input"
+        ],
+        "input": "",
+        "code": 2,
+        "files": []
+      },
+      {
+        "args": [
+          "report",
+          "--unknown",
+          "file.jsonl"
+        ],
+        "input": "",
+        "code": 2,
+        "files": []
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "file.jsonl",
+          "--input",
+          "other.jsonl"
+        ],
+        "input": "",
+        "code": 2,
+        "files": []
+      },
+      {
+        "args": [
+          "report"
+        ],
+        "input": "",
+        "code": 2,
+        "files": []
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "bad.jsonl"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "bad.jsonl",
+            "content": "{\"sku\":\"A\",\"qty\":1}\ninvalid json\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "bad.jsonl"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "bad.jsonl",
+            "content": "{\"sku\":\"A\",\"qty\":1}\n{\"sku\":\"B\"}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "bad.jsonl"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "bad.jsonl",
+            "content": "{\"sku\":123,\"qty\":1}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "bad.jsonl"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "bad.jsonl",
+            "content": "{\"sku\":\"invalid!\",\"qty\":1}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "bad.jsonl"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "bad.jsonl",
+            "content": "{\"sku\":\"A\",\"qty\":2000}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "sales.jsonl",
+          "--min-total",
+          "0"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "sales.jsonl",
+            "content": "{\"sku\":\"SKU_01\",\"qty\":100}\n{\"sku\":\"SKU_01\",\"qty\":50}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "sales.jsonl",
+          "--min-total",
+          "1000000000"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "sales.jsonl",
+            "content": "{\"sku\":\"A\",\"qty\":1}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "case.jsonl"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "case.jsonl",
+            "content": "{\"sku\":\"Z\",\"qty\":1}\n{\"sku\":\"A\",\"qty\":1}\n{\"sku\":\"B\",\"qty\":1}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "negative.jsonl"
+        ],
+        "input": "",
+        "code": 0,
+        "files": [
+          {
+            "path": "negative.jsonl",
+            "content": "{\"sku\":\"A\",\"qty\":-500}\n{\"sku\":\"A\",\"qty\":600}\n"
+          }
+        ]
+      },
+      {
+        "args": [
+          "report",
+          "--input",
+          "bad.jsonl"
+        ],
+        "input": "",
+        "code": 3,
+        "files": [
+          {
+            "path": "bad.jsonl",
+            "content": "{\"sku\":\"A\",\"qty\":1}\n{\"sku\":\"A\",\"qty\":1,\"extra\":\"field\"}\n"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      "report"
+    ],
+    "flags": [
+      "--input",
+      "--min-total"
+    ],
+    "routes": [],
+    "ports": [],
+    "exitCodes": [
+      "0",
+      "2",
+      "3",
+      "4"
+    ],
+    "formats": [
+      "compact JSON with LF terminator"
+    ],
+    "requirements": [
+      "invocation: exactly report + --input + PATH + optional --min-total + N (5 argv tokens with min-total, 3 without)",
+      "flags accepted in either order, at most once each",
+      "PATH non-empty, spaces allowed, relative or absolute",
+      "N matches 0|[1-9][0-9]*, defaults to 0, max 1000000000",
+      "reject missing flag value, unknown flags, duplicate flags, other commands, extra positionals",
+      "validate invocation before I/O",
+      "stdin not used, no output file, no network",
+      "read UTF-8, split LF, strip one trailing CR per line",
+      "ignore whitespace-only lines",
+      "parse remaining lines as JSON objects",
+      "each record must have exactly sku and qty fields",
+      "sku must match [A-Z][A-Z0-9_-]{0,15}",
+      "qty must be integer -1000 to 1000 inclusive",
+      "sum quantities per SKU, filter to min-total after aggregation",
+      "sort results: total descending, then SKU ascending (ASCII)",
+      "output exactly {\"rows\":[...],\"records\":N}",
+      "records field counts all non-blank lines before filtering",
+      "empty files yield rows:[] and records:0",
+      "at most 10000 non-blank records per file",
+      "never modify input file",
+      "exit 0 success: empty stderr, one compact JSON + LF on stdout",
+      "exit 2 invocation error: stderr with {\"error\":{\"code\":\"USAGE\"}}",
+      "exit 3 malformed JSON or invalid record: stderr with {\"error\":{\"code\":\"INVALID_RECORD\",\"line\":L}}",
+      "exit 4 unreadable/missing/directory input: stderr with {\"error\":{\"code\":\"IO_ERROR\"}}",
+      "no error object fields beyond code (and line for INVALID_RECORD)",
+      "all errors: compact JSON + LF on stderr, empty stdout"
+    ]
+  },
+  "revision": 8,
+  "tasks": [
+    {
+      "id": "planner-0-1",
+      "role": "planner",
+      "round": 0,
+      "status": "done",
+      "contextId": "8470aa74-f80b-4f5e-b11a-6065e71f1a7d",
+      "loopId": "f12e1962-dcdb-4b61-bb6b-6408e0d49b39"
+    },
+    {
+      "id": "test-writer-0-2",
+      "role": "test-writer",
+      "round": 0,
+      "status": "done",
+      "contextId": "0c37e42c-ee4d-4699-9e6c-58af11ea8bb1",
+      "loopId": "fc655699-b720-4e82-8d93-6531a59375e0"
+    },
+    {
+      "id": "builder-domain-0-3",
+      "role": "builder-domain",
+      "round": 0,
+      "status": "done",
+      "contextId": "42c0c908-76de-443c-8a7c-26f959aba60d",
+      "loopId": "4f88fb50-6f69-4ebb-abb4-b2892895a092"
+    },
+    {
+      "id": "builder-interface-0-4",
+      "role": "builder-interface",
+      "round": 0,
+      "status": "done",
+      "contextId": "781179f4-a146-43d4-8430-2fb8ddd36275",
+      "loopId": "9200c034-fa40-48d8-85b5-73b1713074af"
+    },
+    {
+      "id": "builder-domain-1-5",
+      "role": "builder-domain",
+      "round": 1,
+      "status": "done",
+      "contextId": "2e186ea5-b2f1-438c-8b34-91dabd84f9bb",
+      "loopId": "73c18044-96e9-4192-a267-0b67febaff94"
+    },
+    {
+      "id": "builder-interface-1-6",
+      "role": "builder-interface",
+      "round": 1,
+      "status": "done",
+      "contextId": "00346e7b-89f5-44d2-8318-0ef43c2d45c3",
+      "loopId": "8179bf05-f6cc-4fdd-8413-0b711edcd7fa"
+    },
+    {
+      "id": "builder-domain-2-7",
+      "role": "builder-domain",
+      "round": 2,
+      "status": "done",
+      "contextId": "ac22ef11-3f35-4f7f-aecc-31443511dddb",
+      "loopId": "ee11872a-049e-4a8f-b61b-ba5922e92145"
+    },
+    {
+      "id": "builder-interface-2-8",
+      "role": "builder-interface",
+      "round": 2,
+      "status": "done",
+      "contextId": "3ae91b99-dac1-45bc-b853-bd8e2e3393a1",
+      "loopId": "6ab4961e-118f-45d3-b6ee-9aee6cd5974e"
+    }
+  ],
+  "diagnostics": [
+    "ROUND 0\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\nsrc/domain.ts(186,39): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.\n\nTESTS:\nnot run: build failed",
+    "ROUND 1\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: setup scratch directory\nok 1 - setup scratch directory\n  ---\n  duration_ms: 0.557792\n  type: 'test'\n  ...\n# Subtest: minimal invocation with valid single record\nok 2 - minimal invocation with valid single record\n  ---\n  duration_ms: 24.0135\n  type: 'test'\n  ...\n# Subtest: with explicit min-total of 0\nok 3 - with explicit min-total of 0\n  ---\n  duration_ms: 21.956958\n  type: 'test'\n  ...\n# Subtest: flags in reverse order\nok 4 - flags in reverse order\n  ---\n  duration_ms: 22.528167\n  type: 'test'\n  ...\n# Subtest: aggregates multiple records for same SKU\nok 5 - aggregates multiple records for same SKU\n  ---\n  duration_ms: 21.909792\n  type: 'test'\n  ...\n# Subtest: handles negative quantities as returns\nok 6 - handles negative quantities as returns\n  ---\n  duration_ms: 22.477875\n  type: 'test'\n  ...\n# Subtest: sorts by total descending then SKU ascending\nok 7 - sorts by total descending then SKU ascending\n  ---\n  duration_ms: 27.071333\n  type: 'test'\n  ...\n# Subtest: filters by min-total greater than 0\nok 8 - filters by min-total greater than 0\n  ---\n  duration_ms: 21.119708\n  type: 'test'\n  ...\n# Subtest: records count includes all nonblank lines before filtering\nok 9 - records count includes all nonblank lines before filtering\n  ---\n  duration_ms: 21.227375\n  type: 'test'\n  ...\n# Subtest: ignores whitespace-only lines\nok 10 - ignores whitespace-only lines\n  ---\n  duration_ms: 21.159667\n  type: 'test'\n  ...\n# Subtest: empty file yields empty rows and 0 records\nok 11 - empty file yields empty rows and 0 records\n  ---\n  duration_ms: 21.632667\n  type: 'test'\n  ...\n# Subtest: file with only blank lines yields empty rows and 0 records\nok 12 - file with only blank lines yields empty rows and 0 records\n  ---\n  duration_ms: 21.90725\n  type: 'test'\n  ...\n# Subtest: handles CRLF line endings by removing terminal CR\nok 13 - handles CRLF line endings by removing terminal CR\n  ---\n  duration_ms: 23.552916\n  type: 'test'\n  ...\n# Subtest: SKU matches [A-Z][A-Z0-9_-]{0,15} pattern\nok 14 - SKU matches [A-Z][A-Z0-9_-]{0,15} pattern\n  ---\n  duration_ms: 26.01775\n  type: 'test'\n  ...\n# Subtest: qty bounds: -1000 to 1000 inclusive\nnot ok 15 - qty bounds: -1000 to 1000 inclusive\n  ---\n  duration_ms: 22.158542\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:145:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      {\n        records: 3,\n        rows: [\n          {\n            sku: 'B',\n    ...\n          },\n    -     {\n    -       sku: 'A',\n    -       total: -1000\n    -     }\n        ]\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    rows:\n      0:\n        sku: 'B'\n        total: 1000\n      1:\n        sku: 'C'\n        total: 0\n      2:\n        sku: 'A'\n        total: -1000\n    records: 3\n  actual:\n    rows:\n      0:\n        sku: 'B'\n        total: 1000\n      1:\n        sku: 'C'\n        total: 0\n    records: 3\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:152:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: min-total boundary: N=1000000000\nnot ok 16 - min-total boundary: N=1000000000\n  ---\n  duration_ms: 20.971125\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:155:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    3 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 3\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:159:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: USAGE error: missing --input flag\nok 17 - USAGE error: missing --input flag\n  ---\n  duration_ms: 20.582833\n  type: 'test'\n  ...\n# Subtest: USAGE error: duplicate --input flag\nok 18 - USAGE error: duplicate --input flag\n  ---\n  duration_ms: 21.603958\n  type: 'test'\n  ...\n# Subtest: USAGE error: duplicate --min-total flag\nok 19 - USAGE error: duplicate --min-total flag\n  ---\n  duration_ms: 21.653708\n  type: 'test'\n  ...\n# Subtest: USAGE error: unknown flag\nok 20 - USAGE error: unknown flag\n  ---\n  duration_ms: 21.549667\n  type: 'test'\n  ...\n# Subtest: USAGE error: missing value for --input\nok 21 - USAGE error: missing value for --input\n  ---\n  duration_ms: 21.21575\n  type: 'test'\n  ...\n# Subtest: USAGE error: missing value for --min-total\nok 22 - USAGE error: missing value for --min-total\n  ---\n  duration_ms: 20.391709\n  type: 'test'\n  ...\n# Subtest: USAGE error: invalid --min-total format (leading zero)\nok 23 - USAGE error: invalid --min-total format (leading zero)\n  ---\n  duration_ms: 21.622917\n  type: 'test'\n  ...\n# Subtest: USAGE error: --min-total exceeds 1000000000\nok 24 - USAGE error: --min-total exceeds 1000000000\n  ---\n  duration_ms: 21.915375\n  type: 'test'\n  ...\n# Subtest: USAGE error: --min-total negative\nok 25 - USAGE error: --min-total negative\n  ---\n  duration_ms: 21.187125\n  type: 'test'\n  ...\n# Subtest: USAGE error: extra positional argument\nok 26 - USAGE error: extra positional argument\n  ---\n  duration_ms: 20.122667\n  type: 'test'\n  ...\n# Subtest: USAGE error: wrong command\nok 27 - USAGE error: wrong command\n  ---\n  duration_ms: 20.430291\n  type: 'test'\n  ...\n# Subtest: IO_ERROR: file does not exist\nok 28 - IO_ERROR: file does not exist\n  ---\n  duration_ms: 19.795083\n  type: 'test'\n  ...\n# Subtest: IO_ERROR: input is a directory\nok 29 - IO_ERROR: input is a directory\n  ---\n  duration_ms: 20.210709\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: malformed JSON\nok 30 - INVALID_RECORD: malformed JSON\n  ---\n  duration_ms: 22.879167\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: line number counts blank lines\nok 31 - INVALID_RECORD: line number counts blank lines\n  ---\n  duration_ms: 19.852583\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: missing sku field\nok 32 - INVALID_RECORD: missing sku field\n  ---\n  duration_ms: 20.9555\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: missing qty field\nok 33 - INVALID_RECORD: missing qty field\n  ---\n  duration_ms: 20.352291\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: extra field in object\nok 34 - INVALID_RECORD: extra field in object\n  ---\n  duration_ms: 20.578375\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku is not a string\nok 35 - INVALID_RECORD: sku is not a string\n  ---\n  duration_ms: 20.828583\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty is not an integer\nok 36 - INVALID_RECORD: qty is not an integer\n  ---\n  duration_ms: 20.402709\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty string instead of number\nok 37 - INVALID_RECORD: qty string instead of number\n  ---\n  duration_ms: 21.154\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty exceeds 1000\nok 38 - INVALID_RECORD: qty exceeds 1000\n  ---\n  duration_ms: 21.319584\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty below -1000\nok 39 - INVALID_RECORD: qty below -1000\n  ---\n  duration_ms: 20.730667\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku empty string\nok 40 - INVALID_RECORD: sku empty string\n  ---\n  duration_ms: 19.958709\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku starts with lowercase\nok 41 - INVALID_RECORD: sku starts with lowercase\n  ---\n  duration_ms: 20.35375\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku exceeds 16 characters\nok 42 - INVALID_RECORD: sku exceeds 16 characters\n  ---\n  duration_ms: 20.613125\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku contains invalid character\nok 43 - INVALID_RECORD: sku contains invalid character\n  ---\n  duration_ms: 21.786625\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: JSON is array instead of object\nok 44 - INVALID_RECORD: JSON is array instead of object\n  ---\n  duration_ms: 20.58025\n  type: 'test'\n  ...\n# Subtest: error precedence: invocation errors before file I/O\nok 45 - error precedence: invocation errors before file I/O\n  ---\n  duration_ms: 20.513792\n  type: 'test'\n  ...\n# Subtest: file with multiple records, complex aggregation and filtering\nnot ok 46 - file with multiple records, complex aggregation and filtering\n  ---\n  duration_ms: 22.808458\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:447:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n        records: 6,\n        rows: [\n          {\n            sku: 'SKU1',\n            total: 125\n          },\n    -     {\n    -       sku: 'SKU2',\n    -       total: 40\n    -     }\n        ]\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    rows:\n      0:\n        sku: 'SKU1'\n        total: 125\n      1:\n        sku: 'SKU2'\n        total: 40\n    records: 6\n  actual:\n    rows:\n      0:\n        sku: 'SKU1'\n        total: 125\n    records: 6\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:463:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: validate entire file before returning result\nok 47 - validate entire file before returning result\n  ---\n  duration_ms: 22.344459\n  type: 'test'\n  ...\n# Subtest: cleanup scratch directory\nok 48 - cleanup scratch directory\n  ---\n  duration_ms: 1.773708\n  type: 'test'\n  ...\n# Subtest: contract invocation 0: [\"report\",\"--input\",\"sales.jsonl\"]\nok 49 - contract invocation 0: [\"report\",\"--input\",\"sales.jsonl\"]\n  ---\n  duration_ms: 25.861291\n  type: 'test'\n  ...\n# Subtest: contract invocation 1: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"2\"]\nok 50 - contract invocation 1: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"2\"]\n  ---\n  duration_ms: 21.155875\n  type: 'test'\n  ...\n# Subtest: contract invocation 2: [\"report\",\"--min-total\",\"1\",\"--input\",\"empty.jsonl\"]\nok 51 - contract invocation 2: [\"report\",\"--min-total\",\"1\",\"--input\",\"empty.jsonl\"]\n  ---\n  duration_ms: 23.190375\n  type: 'test'\n  ...\n# Subtest: contract invocation 3: [\"report\",\"--input\",\"whitespace.jsonl\"]\nok 52 - contract invocation 3: [\"report\",\"--input\",\"whitespace.jsonl\"]\n  ---\n  duration_ms: 22.448833\n  type: 'test'\n  ...\n# Subtest: contract invocation 4: [\"report\",\"--input\",\"crlf.jsonl\"]\nok 53 - contract invocation 4: [\"report\",\"--input\",\"crlf.jsonl\"]\n  ---\n  duration_ms: 23.022125\n  type: 'test'\n  ...\n# Subtest: contract invocation 5: [\"report\",\"--input\",\"nonexistent.jsonl\"]\nok 54 - contract invocation 5: [\"report\",\"--input\",\"nonexistent.jsonl\"]\n  ---\n  duration_ms: 22.43475\n  type: 'test'\n  ...\n# Subtest: contract invocation 6: [\"report\",\"--input\"]\nok 55 - contract invocation 6: [\"report\",\"--input\"]\n  ---\n  duration_ms: 22.466875\n  type: 'test'\n  ...\n# Subtest: contract invocation 7: [\"report\",\"--unknown\",\"file.jsonl\"]\nok 56 - contract invocation 7: [\"report\",\"--unknown\",\"file.jsonl\"]\n  ---\n  duration_ms: 20.976125\n  type: 'test'\n  ...\n# Subtest: contract invocation 8: [\"report\",\"--input\",\"file.jsonl\",\"--input\",\"other.jsonl\"]\nok 57 - contract invocation 8: [\"report\",\"--input\",\"file.jsonl\",\"--input\",\"other.jsonl\"]\n  ---\n  duration_ms: 23.366458\n  type: 'test'\n  ...\n# Subtest: contract invocation 9: [\"report\"]\nok 58 - contract invocation 9: [\"report\"]\n  ---\n  duration_ms: 21.718083\n  type: 'test'\n  ...\n# Subtest: contract invocation 10: [\"report\",\"--input\",\"bad.jsonl\"]\nok 59 - contract invocation 10: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 21.979417\n  type: 'test'\n  ...\n# Subtest: contract invocation 11: [\"report\",\"--input\",\"bad.jsonl\"]\nok 60 - contract invocation 11: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 22.427041\n  type: 'test'\n  ...\n# Subtest: contract invocation 12: [\"report\",\"--input\",\"bad.jsonl\"]\nok 61 - contract invocation 12: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 22.711166\n  type: 'test'\n  ...\n# Subtest: contract invocation 13: [\"report\",\"--input\",\"bad.jsonl\"]\nok 62 - contract invocation 13: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 22.221541\n  type: 'test'\n  ...\n# Subtest: contract invocation 14: [\"report\",\"--input\",\"bad.jsonl\"]\nok 63 - contract invocation 14: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 22.703417\n  type: 'test'\n  ...\n# Subtest: contract invocation 15: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"0\"]\nok 64 - contract invocation 15: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"0\"]\n  ---\n  duration_ms: 22.800958\n  type: 'test'\n  ...\n# Subtest: contract invocation 16: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"1000000000\"]\nok 65 - contract invocation 16: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"1000000000\"]\n  ---\n  duration_ms: 22.259125\n  type: 'test'\n  ...\n# Subtest: contract invocation 17: [\"report\",\"--input\",\"case.jsonl\"]\nok 66 - contract invocation 17: [\"report\",\"--input\",\"case.jsonl\"]\n  ---\n  duration_ms: 26.671958\n  type: 'test'\n  ...\n# Subtest: contract invocation 18: [\"report\",\"--input\",\"negative.jsonl\"]\nok 67 - contract invocation 18: [\"report\",\"--input\",\"negative.jsonl\"]\n  ---\n  duration_ms: 21.974042\n  type: 'test'\n  ...\n# Subtest: contract invocation 19: [\"report\",\"--input\",\"bad.jsonl\"]\nok 68 - contract invocation 19: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 20.8795\n  type: 'test'\n  ...\n1..68\n# tests 68\n# suites 0\n# pass 65\n# fail 3\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1024.175\n",
+    "ROUND 2\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\nTAP version 13\n# Subtest: setup scratch directory\nok 1 - setup scratch directory\n  ---\n  duration_ms: 0.5455\n  type: 'test'\n  ...\n# Subtest: minimal invocation with valid single record\nok 2 - minimal invocation with valid single record\n  ---\n  duration_ms: 22.259417\n  type: 'test'\n  ...\n# Subtest: with explicit min-total of 0\nok 3 - with explicit min-total of 0\n  ---\n  duration_ms: 22.898958\n  type: 'test'\n  ...\n# Subtest: flags in reverse order\nok 4 - flags in reverse order\n  ---\n  duration_ms: 22.802625\n  type: 'test'\n  ...\n# Subtest: aggregates multiple records for same SKU\nok 5 - aggregates multiple records for same SKU\n  ---\n  duration_ms: 23.082084\n  type: 'test'\n  ...\n# Subtest: handles negative quantities as returns\nok 6 - handles negative quantities as returns\n  ---\n  duration_ms: 23.264166\n  type: 'test'\n  ...\n# Subtest: sorts by total descending then SKU ascending\nok 7 - sorts by total descending then SKU ascending\n  ---\n  duration_ms: 22.335042\n  type: 'test'\n  ...\n# Subtest: filters by min-total greater than 0\nok 8 - filters by min-total greater than 0\n  ---\n  duration_ms: 22.05875\n  type: 'test'\n  ...\n# Subtest: records count includes all nonblank lines before filtering\nok 9 - records count includes all nonblank lines before filtering\n  ---\n  duration_ms: 22.575458\n  type: 'test'\n  ...\n# Subtest: ignores whitespace-only lines\nok 10 - ignores whitespace-only lines\n  ---\n  duration_ms: 23.758041\n  type: 'test'\n  ...\n# Subtest: empty file yields empty rows and 0 records\nok 11 - empty file yields empty rows and 0 records\n  ---\n  duration_ms: 24.434333\n  type: 'test'\n  ...\n# Subtest: file with only blank lines yields empty rows and 0 records\nok 12 - file with only blank lines yields empty rows and 0 records\n  ---\n  duration_ms: 22.204833\n  type: 'test'\n  ...\n# Subtest: handles CRLF line endings by removing terminal CR\nok 13 - handles CRLF line endings by removing terminal CR\n  ---\n  duration_ms: 24.230583\n  type: 'test'\n  ...\n# Subtest: SKU matches [A-Z][A-Z0-9_-]{0,15} pattern\nok 14 - SKU matches [A-Z][A-Z0-9_-]{0,15} pattern\n  ---\n  duration_ms: 22.609\n  type: 'test'\n  ...\n# Subtest: qty bounds: -1000 to 1000 inclusive\nnot ok 15 - qty bounds: -1000 to 1000 inclusive\n  ---\n  duration_ms: 23.372875\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:145:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      {\n        records: 3,\n        rows: [\n          {\n            sku: 'B',\n    ...\n          },\n    -     {\n    -       sku: 'A',\n    -       total: -1000\n    -     }\n        ]\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    rows:\n      0:\n        sku: 'B'\n        total: 1000\n      1:\n        sku: 'C'\n        total: 0\n      2:\n        sku: 'A'\n        total: -1000\n    records: 3\n  actual:\n    rows:\n      0:\n        sku: 'B'\n        total: 1000\n      1:\n        sku: 'C'\n        total: 0\n    records: 3\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:152:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: min-total boundary: N=1000000000\nnot ok 16 - min-total boundary: N=1000000000\n  ---\n  duration_ms: 22.851458\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:155:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    3 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 3\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:159:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: USAGE error: missing --input flag\nok 17 - USAGE error: missing --input flag\n  ---\n  duration_ms: 22.376666\n  type: 'test'\n  ...\n# Subtest: USAGE error: duplicate --input flag\nok 18 - USAGE error: duplicate --input flag\n  ---\n  duration_ms: 21.910083\n  type: 'test'\n  ...\n# Subtest: USAGE error: duplicate --min-total flag\nok 19 - USAGE error: duplicate --min-total flag\n  ---\n  duration_ms: 21.137083\n  type: 'test'\n  ...\n# Subtest: USAGE error: unknown flag\nok 20 - USAGE error: unknown flag\n  ---\n  duration_ms: 21.012541\n  type: 'test'\n  ...\n# Subtest: USAGE error: missing value for --input\nok 21 - USAGE error: missing value for --input\n  ---\n  duration_ms: 21.584375\n  type: 'test'\n  ...\n# Subtest: USAGE error: missing value for --min-total\nok 22 - USAGE error: missing value for --min-total\n  ---\n  duration_ms: 21.403709\n  type: 'test'\n  ...\n# Subtest: USAGE error: invalid --min-total format (leading zero)\nok 23 - USAGE error: invalid --min-total format (leading zero)\n  ---\n  duration_ms: 23.429834\n  type: 'test'\n  ...\n# Subtest: USAGE error: --min-total exceeds 1000000000\nok 24 - USAGE error: --min-total exceeds 1000000000\n  ---\n  duration_ms: 21.161\n  type: 'test'\n  ...\n# Subtest: USAGE error: --min-total negative\nok 25 - USAGE error: --min-total negative\n  ---\n  duration_ms: 20.401625\n  type: 'test'\n  ...\n# Subtest: USAGE error: extra positional argument\nok 26 - USAGE error: extra positional argument\n  ---\n  duration_ms: 19.530167\n  type: 'test'\n  ...\n# Subtest: USAGE error: wrong command\nok 27 - USAGE error: wrong command\n  ---\n  duration_ms: 20.229625\n  type: 'test'\n  ...\n# Subtest: IO_ERROR: file does not exist\nok 28 - IO_ERROR: file does not exist\n  ---\n  duration_ms: 20.278875\n  type: 'test'\n  ...\n# Subtest: IO_ERROR: input is a directory\nok 29 - IO_ERROR: input is a directory\n  ---\n  duration_ms: 20.327458\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: malformed JSON\nok 30 - INVALID_RECORD: malformed JSON\n  ---\n  duration_ms: 22.268375\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: line number counts blank lines\nok 31 - INVALID_RECORD: line number counts blank lines\n  ---\n  duration_ms: 20.523792\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: missing sku field\nok 32 - INVALID_RECORD: missing sku field\n  ---\n  duration_ms: 21.449833\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: missing qty field\nok 33 - INVALID_RECORD: missing qty field\n  ---\n  duration_ms: 20.412791\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: extra field in object\nok 34 - INVALID_RECORD: extra field in object\n  ---\n  duration_ms: 20.282\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku is not a string\nok 35 - INVALID_RECORD: sku is not a string\n  ---\n  duration_ms: 20.601084\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty is not an integer\nok 36 - INVALID_RECORD: qty is not an integer\n  ---\n  duration_ms: 19.990916\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty string instead of number\nok 37 - INVALID_RECORD: qty string instead of number\n  ---\n  duration_ms: 21.100125\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty exceeds 1000\nok 38 - INVALID_RECORD: qty exceeds 1000\n  ---\n  duration_ms: 21.920792\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: qty below -1000\nok 39 - INVALID_RECORD: qty below -1000\n  ---\n  duration_ms: 20.408667\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku empty string\nok 40 - INVALID_RECORD: sku empty string\n  ---\n  duration_ms: 20.866459\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku starts with lowercase\nok 41 - INVALID_RECORD: sku starts with lowercase\n  ---\n  duration_ms: 20.992042\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku exceeds 16 characters\nok 42 - INVALID_RECORD: sku exceeds 16 characters\n  ---\n  duration_ms: 19.972625\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: sku contains invalid character\nok 43 - INVALID_RECORD: sku contains invalid character\n  ---\n  duration_ms: 21.333625\n  type: 'test'\n  ...\n# Subtest: INVALID_RECORD: JSON is array instead of object\nok 44 - INVALID_RECORD: JSON is array instead of object\n  ---\n  duration_ms: 20.795625\n  type: 'test'\n  ...\n# Subtest: error precedence: invocation errors before file I/O\nok 45 - error precedence: invocation errors before file I/O\n  ---\n  duration_ms: 19.543958\n  type: 'test'\n  ...\n# Subtest: file with multiple records, complex aggregation and filtering\nnot ok 46 - file with multiple records, complex aggregation and filtering\n  ---\n  duration_ms: 21.155792\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:447:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n        records: 6,\n        rows: [\n          {\n            sku: 'SKU1',\n            total: 125\n          },\n    -     {\n    -       sku: 'SKU2',\n    -       total: 40\n    -     }\n        ]\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    rows:\n      0:\n        sku: 'SKU1'\n        total: 125\n      1:\n        sku: 'SKU2'\n        total: 40\n    records: 6\n  actual:\n    rows:\n      0:\n        sku: 'SKU1'\n        total: 125\n    records: 6\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-2/tests/acceptance.test.mjs:463:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: validate entire file before returning result\nok 47 - validate entire file before returning result\n  ---\n  duration_ms: 20.693875\n  type: 'test'\n  ...\n# Subtest: cleanup scratch directory\nok 48 - cleanup scratch directory\n  ---\n  duration_ms: 1.685667\n  type: 'test'\n  ...\n# Subtest: contract invocation 0: [\"report\",\"--input\",\"sales.jsonl\"]\nok 49 - contract invocation 0: [\"report\",\"--input\",\"sales.jsonl\"]\n  ---\n  duration_ms: 25.450709\n  type: 'test'\n  ...\n# Subtest: contract invocation 1: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"2\"]\nok 50 - contract invocation 1: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"2\"]\n  ---\n  duration_ms: 22.955792\n  type: 'test'\n  ...\n# Subtest: contract invocation 2: [\"report\",\"--min-total\",\"1\",\"--input\",\"empty.jsonl\"]\nok 51 - contract invocation 2: [\"report\",\"--min-total\",\"1\",\"--input\",\"empty.jsonl\"]\n  ---\n  duration_ms: 23.577167\n  type: 'test'\n  ...\n# Subtest: contract invocation 3: [\"report\",\"--input\",\"whitespace.jsonl\"]\nok 52 - contract invocation 3: [\"report\",\"--input\",\"whitespace.jsonl\"]\n  ---\n  duration_ms: 21.441417\n  type: 'test'\n  ...\n# Subtest: contract invocation 4: [\"report\",\"--input\",\"crlf.jsonl\"]\nok 53 - contract invocation 4: [\"report\",\"--input\",\"crlf.jsonl\"]\n  ---\n  duration_ms: 25.935584\n  type: 'test'\n  ...\n# Subtest: contract invocation 5: [\"report\",\"--input\",\"nonexistent.jsonl\"]\nok 54 - contract invocation 5: [\"report\",\"--input\",\"nonexistent.jsonl\"]\n  ---\n  duration_ms: 21.575167\n  type: 'test'\n  ...\n# Subtest: contract invocation 6: [\"report\",\"--input\"]\nok 55 - contract invocation 6: [\"report\",\"--input\"]\n  ---\n  duration_ms: 22.155792\n  type: 'test'\n  ...\n# Subtest: contract invocation 7: [\"report\",\"--unknown\",\"file.jsonl\"]\nok 56 - contract invocation 7: [\"report\",\"--unknown\",\"file.jsonl\"]\n  ---\n  duration_ms: 22.092167\n  type: 'test'\n  ...\n# Subtest: contract invocation 8: [\"report\",\"--input\",\"file.jsonl\",\"--input\",\"other.jsonl\"]\nok 57 - contract invocation 8: [\"report\",\"--input\",\"file.jsonl\",\"--input\",\"other.jsonl\"]\n  ---\n  duration_ms: 21.295625\n  type: 'test'\n  ...\n# Subtest: contract invocation 9: [\"report\"]\nok 58 - contract invocation 9: [\"report\"]\n  ---\n  duration_ms: 22.470875\n  type: 'test'\n  ...\n# Subtest: contract invocation 10: [\"report\",\"--input\",\"bad.jsonl\"]\nok 59 - contract invocation 10: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 23.870042\n  type: 'test'\n  ...\n# Subtest: contract invocation 11: [\"report\",\"--input\",\"bad.jsonl\"]\nok 60 - contract invocation 11: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 23.591417\n  type: 'test'\n  ...\n# Subtest: contract invocation 12: [\"report\",\"--input\",\"bad.jsonl\"]\nok 61 - contract invocation 12: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 23.131875\n  type: 'test'\n  ...\n# Subtest: contract invocation 13: [\"report\",\"--input\",\"bad.jsonl\"]\nok 62 - contract invocation 13: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 22.807292\n  type: 'test'\n  ...\n# Subtest: contract invocation 14: [\"report\",\"--input\",\"bad.jsonl\"]\nok 63 - contract invocation 14: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 22.886625\n  type: 'test'\n  ...\n# Subtest: contract invocation 15: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"0\"]\nok 64 - contract invocation 15: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"0\"]\n  ---\n  duration_ms: 23.103292\n  type: 'test'\n  ...\n# Subtest: contract invocation 16: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"1000000000\"]\nok 65 - contract invocation 16: [\"report\",\"--input\",\"sales.jsonl\",\"--min-total\",\"1000000000\"]\n  ---\n  duration_ms: 22.016584\n  type: 'test'\n  ...\n# Subtest: contract invocation 17: [\"report\",\"--input\",\"case.jsonl\"]\nok 66 - contract invocation 17: [\"report\",\"--input\",\"case.jsonl\"]\n  ---\n  duration_ms: 21.576\n  type: 'test'\n  ...\n# Subtest: contract invocation 18: [\"report\",\"--input\",\"negative.jsonl\"]\nok 67 - contract invocation 18: [\"report\",\"--input\",\"negative.jsonl\"]\n  ---\n  duration_ms: 21.928917\n  type: 'test'\n  ...\n# Subtest: contract invocation 19: [\"report\",\"--input\",\"bad.jsonl\"]\nok 68 - contract invocation 19: [\"report\",\"--input\",\"bad.jsonl\"]\n  ---\n  duration_ms: 22.16475\n  type: 'test'\n  ...\n1..68\n# tests 68\n# suites 0\n# pass 65\n# fail 3\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1026.963042\n"
+  ],
+  "testSha256": "b6c57188fdfed5881d26285f439081f583bbf0864125554271f3d52daf4e43ec"
+}

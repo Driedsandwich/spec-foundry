@@ -1,0 +1,335 @@
+{
+  "kind": "cli",
+  "name": "Sales Report",
+  "inputMode": "files",
+  "invocations": [
+    {
+      "args": [
+        "report",
+        "--input",
+        "sales.jsonl"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "sales.jsonl",
+          "content": "{\"sku\":\"B\",\"qty\":3}\n{\"sku\":\"A\",\"qty\":3}\n{\"sku\":\"B\",\"qty\":-1}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "sales.jsonl",
+        "--min-total",
+        "2"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "sales.jsonl",
+          "content": "{\"sku\":\"B\",\"qty\":3}\n{\"sku\":\"A\",\"qty\":3}\n{\"sku\":\"B\",\"qty\":-1}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--min-total",
+        "1",
+        "--input",
+        "empty.jsonl"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "empty.jsonl",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "whitespace.jsonl"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "whitespace.jsonl",
+          "content": "   \n\t\n{\"sku\":\"A\",\"qty\":5}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "crlf.jsonl"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "crlf.jsonl",
+          "content": "{\"sku\":\"X\",\"qty\":1}\r\n{\"sku\":\"Y\",\"qty\":2}\r\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "nonexistent.jsonl"
+      ],
+      "input": "",
+      "code": 4,
+      "files": []
+    },
+    {
+      "args": [
+        "report",
+        "--input"
+      ],
+      "input": "",
+      "code": 2,
+      "files": []
+    },
+    {
+      "args": [
+        "report",
+        "--unknown",
+        "file.jsonl"
+      ],
+      "input": "",
+      "code": 2,
+      "files": []
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "file.jsonl",
+        "--input",
+        "other.jsonl"
+      ],
+      "input": "",
+      "code": 2,
+      "files": []
+    },
+    {
+      "args": [
+        "report"
+      ],
+      "input": "",
+      "code": 2,
+      "files": []
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "bad.jsonl"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "bad.jsonl",
+          "content": "{\"sku\":\"A\",\"qty\":1}\ninvalid json\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "bad.jsonl"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "bad.jsonl",
+          "content": "{\"sku\":\"A\",\"qty\":1}\n{\"sku\":\"B\"}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "bad.jsonl"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "bad.jsonl",
+          "content": "{\"sku\":123,\"qty\":1}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "bad.jsonl"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "bad.jsonl",
+          "content": "{\"sku\":\"invalid!\",\"qty\":1}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "bad.jsonl"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "bad.jsonl",
+          "content": "{\"sku\":\"A\",\"qty\":2000}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "sales.jsonl",
+        "--min-total",
+        "0"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "sales.jsonl",
+          "content": "{\"sku\":\"SKU_01\",\"qty\":100}\n{\"sku\":\"SKU_01\",\"qty\":50}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "sales.jsonl",
+        "--min-total",
+        "1000000000"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "sales.jsonl",
+          "content": "{\"sku\":\"A\",\"qty\":1}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "case.jsonl"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "case.jsonl",
+          "content": "{\"sku\":\"Z\",\"qty\":1}\n{\"sku\":\"A\",\"qty\":1}\n{\"sku\":\"B\",\"qty\":1}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "negative.jsonl"
+      ],
+      "input": "",
+      "code": 0,
+      "files": [
+        {
+          "path": "negative.jsonl",
+          "content": "{\"sku\":\"A\",\"qty\":-500}\n{\"sku\":\"A\",\"qty\":600}\n"
+        }
+      ]
+    },
+    {
+      "args": [
+        "report",
+        "--input",
+        "bad.jsonl"
+      ],
+      "input": "",
+      "code": 3,
+      "files": [
+        {
+          "path": "bad.jsonl",
+          "content": "{\"sku\":\"A\",\"qty\":1}\n{\"sku\":\"A\",\"qty\":1,\"extra\":\"field\"}\n"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    "report"
+  ],
+  "flags": [
+    "--input",
+    "--min-total"
+  ],
+  "routes": [],
+  "ports": [],
+  "exitCodes": [
+    "0",
+    "2",
+    "3",
+    "4"
+  ],
+  "formats": [
+    "compact JSON with LF terminator"
+  ],
+  "requirements": [
+    "invocation: exactly report + --input + PATH + optional --min-total + N (5 argv tokens with min-total, 3 without)",
+    "flags accepted in either order, at most once each",
+    "PATH non-empty, spaces allowed, relative or absolute",
+    "N matches 0|[1-9][0-9]*, defaults to 0, max 1000000000",
+    "reject missing flag value, unknown flags, duplicate flags, other commands, extra positionals",
+    "validate invocation before I/O",
+    "stdin not used, no output file, no network",
+    "read UTF-8, split LF, strip one trailing CR per line",
+    "ignore whitespace-only lines",
+    "parse remaining lines as JSON objects",
+    "each record must have exactly sku and qty fields",
+    "sku must match [A-Z][A-Z0-9_-]{0,15}",
+    "qty must be integer -1000 to 1000 inclusive",
+    "sum quantities per SKU, filter to min-total after aggregation",
+    "sort results: total descending, then SKU ascending (ASCII)",
+    "output exactly {\"rows\":[...],\"records\":N}",
+    "records field counts all non-blank lines before filtering",
+    "empty files yield rows:[] and records:0",
+    "at most 10000 non-blank records per file",
+    "never modify input file",
+    "exit 0 success: empty stderr, one compact JSON + LF on stdout",
+    "exit 2 invocation error: stderr with {\"error\":{\"code\":\"USAGE\"}}",
+    "exit 3 malformed JSON or invalid record: stderr with {\"error\":{\"code\":\"INVALID_RECORD\",\"line\":L}}",
+    "exit 4 unreadable/missing/directory input: stderr with {\"error\":{\"code\":\"IO_ERROR\"}}",
+    "no error object fields beyond code (and line for INVALID_RECORD)",
+    "all errors: compact JSON + LF on stderr, empty stdout"
+  ]
+}

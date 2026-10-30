@@ -1,6 +1,6 @@
 import { SemanticEvent, type InferenceInput, type InferenceOutput, type InferenceRunner } from '@mozaik-ai/core';
 import type { Config } from './config.js';
-import { errorMessage, Trace } from './trace.js';
+import { errorMessage, providerErrorDetails, Trace } from './trace.js';
 import type { Task } from './types.js';
 
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
@@ -67,6 +67,8 @@ export class PolicyRunner implements InferenceRunner {
       let usage: InferenceOutput['tokenUsage'];
       let cost: number | null = null;
       let failure: string | undefined;
+      let httpStatus: number | null = null;
+      let errorBody: string | null = null;
       let timedOut = false;
       try {
         const pending = Promise.resolve().then(() => this.inner.run(input)).finally(release);
@@ -97,12 +99,11 @@ export class PolicyRunner implements InferenceRunner {
         return output;
       } catch (error) {
         failure = errorMessage(error);
+        ({ httpStatus, errorBody } = providerErrorDetails(error));
         totals.unknown = this.config.mode !== 'mock' || totals.unknown;
         this.spentUsd += reserve;
-        const status = (error as { status?: number; code?: number } | null)?.status ??
-          (error as { code?: number } | null)?.code;
         if (timedOut || attempt >= this.config.retries ||
-          !(status === 429 || (typeof status === 'number' && status >= 500 && status <= 599))) throw error;
+          !(httpStatus === 429 || (httpStatus !== null && httpStatus >= 500 && httpStatus <= 599))) throw error;
       } finally {
         clearTimeout(timer);
         this.reservedUsd -= reserve;
@@ -110,7 +111,7 @@ export class PolicyRunner implements InferenceRunner {
           taskId: task?.id ?? input.context.id, agent: task?.role ?? 'unknown', loopId: task?.loopId ?? null,
           model: input.model, startTime, endTime: new Date().toISOString(), attempt: attempt + 1,
           usage: usage ?? null, estimatedCostUsd: this.config.mode === 'mock' ? 0 : cost,
-          reservedCostUsd: reserve, error: failure, timedOut,
+          reservedCostUsd: reserve, error: failure, httpStatus, errorBody, timedOut,
         });
       }
       await sleep(Math.min(2000, 100 * 2 ** attempt));

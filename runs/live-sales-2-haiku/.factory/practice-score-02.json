@@ -1,0 +1,11 @@
+{
+  "spec": "02-sales-report.test.mjs",
+  "mode": "live",
+  "buildPassed": true,
+  "tests": 5,
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "success": true,
+  "time": "2026-10-30T11:30:07.451Z"
+}

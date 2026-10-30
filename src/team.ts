@@ -16,9 +16,15 @@ class Matches extends SituationSpecification {
 const owned: Record<Exclude<Role, 'planner'>, string[]> = {
   'test-writer': ['tests/acceptance.test.mjs'], 'builder-domain': ['src/domain.ts'], 'builder-interface': ['src/main.ts'],
 };
-function schema(role: Role): StructuredOutputFormat {
+export function taskSchema(role: Role): StructuredOutputFormat {
   const properties: Record<string, unknown> = role === 'planner' ? {
     kind: { type: 'string', enum: ['cli', 'http'] }, name: { type: 'string' },
+    inputMode: { type: 'string', enum: ['stdin', 'files', 'none'] },
+    invocations: { type: 'array', items: { type: 'object', additionalProperties: false,
+      properties: { args: { type: 'array', items: { type: 'string' } }, input: { type: 'string' },
+        code: { type: 'integer' }, files: { type: 'array', items: { type: 'object', additionalProperties: false,
+          properties: { path: { type: 'string' }, content: { type: 'string' } }, required: ['path', 'content'] } } },
+      required: ['args', 'input', 'files', 'code'] } },
     ...Object.fromEntries(['commands', 'flags', 'routes', 'ports', 'exitCodes', 'formats', 'requirements']
       .map(key => [key, { type: 'array', items: { type: 'string' } }])),
   } : { files: { type: 'array', items: { type: 'object', additionalProperties: false,
@@ -39,12 +45,16 @@ export class Team {
   private failures = new Map<string, string>();
   private starts = new Map<string, string>();
   private integratorId: string;
-  constructor(private config: Config, readonly trace: Trace, spec: string) {
+  constructor(private config: Config, readonly trace: Trace, spec: string,
+    makeRunner?: (taskFor: (contextId: string) => Task | undefined) => InferenceRunner) {
     // Local traces are the only telemetry for this entry, including when Cloud was configured globally.
     process.env.MOZAIK_API_KEY = '';
     const taskFor = (contextId: string) => this.contexts.get(contextId);
     let inner: InferenceRunner;
-    if (config.mode === 'mock') inner = this.mock = new MockRunner(spec, config.mockFault, taskFor);
+    if (makeRunner) {
+      if (config.mode !== 'mock') throw new Error('Custom replay runners are only allowed in mock mode');
+      inner = makeRunner(taskFor);
+    } else if (config.mode === 'mock') inner = this.mock = new MockRunner(spec, config.mockFault, taskFor);
     else inner = liveRunner(config);
     this.policy = new PolicyRunner(inner, config, trace, taskFor);
     const boundary: InferenceRunner = {
@@ -85,7 +95,7 @@ export class Team {
             this.contexts.set(context.id, task);
             try {
               this.runtime.runLoop(participant.getId(), task.prompt, { model: config.model, context,
-                streaming: false, maxOutputTokens: config.maxOutputTokens, structuredOutput: schema(role) });
+                streaming: false, maxOutputTokens: config.maxOutputTokens, structuredOutput: taskSchema(role) });
             } catch (error) { this.finish(task, errorMessage(error)); }
           } },
         }],
