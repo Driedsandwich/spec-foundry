@@ -1,0 +1,126 @@
+{
+  "contract": {
+    "kind": "cli",
+    "name": "report",
+    "commands": [
+      "report"
+    ],
+    "flags": [
+      "--input",
+      "--min-total"
+    ],
+    "routes": [],
+    "ports": [],
+    "exitCodes": [
+      "0",
+      "2",
+      "3",
+      "4"
+    ],
+    "formats": [
+      "json",
+      "jsonl"
+    ],
+    "requirements": [
+      "Accepts flags in either order, once each",
+      "PATH is a nonempty argument, relative to the working directory or absolute; spaces are allowed",
+      "N defaults to 0 and must match 0|[1-9][0-9]*, with value at most 1,000,000,000",
+      "Reject missing values, unknown flags, duplicate flags, other commands, and extra positionals",
+      "Validate invocation before I/O",
+      "Success: exit 0, empty stderr, one compact JSON document plus LF on stdout",
+      "Read UTF-8, split at LF, and remove one terminal CR from each line",
+      "Ignore lines whose remaining text is whitespace-only",
+      "Each other line must parse as JSON and be an object with exactly sku and qty",
+      "sku must match [A-Z][A-Z0-9_-]{0,15}",
+      "qty is an integer from -1,000 to 1,000 inclusive",
+      "Negative quantities are returns",
+      "Sum quantities per SKU, then retain totals at least N",
+      "Sort by total descending, then SKU ascending using ASCII order",
+      "Return exactly {\"rows\":[{\"sku\":\"A\",\"total\":4}],\"records\":2}; records counts all nonblank records before filtering",
+      "Empty files yield empty rows and 0",
+      "Each file has at most 10,000 nonblank records",
+      "Never modify the input",
+      "Validate the entire file before returning any result",
+      "Empty stdout; one compact JSON error plus LF on stderr",
+      "Invocation errors: exit 2, {\"error\":{\"code\":\"USAGE\"}}",
+      "Unreadable, missing, or directory input: exit 4, {\"error\":{\"code\":\"IO_ERROR\"}}",
+      "First malformed JSON or invalid record: exit 3, {\"error\":{\"code\":\"INVALID_RECORD\",\"line\":L}} where L is its physical 1-based line number",
+      "No other error fields",
+      "Filtering is applied after aggregation",
+      "No stdin mode, output file, or network is required"
+    ]
+  },
+  "revision": 8,
+  "tasks": [
+    {
+      "id": "planner-0-1",
+      "role": "planner",
+      "round": 0,
+      "status": "done",
+      "contextId": "d9a411f4-affc-4438-8b19-cd074ee21f7c",
+      "loopId": "aaa69fe5-6be6-4d39-85af-a139ab201a40"
+    },
+    {
+      "id": "test-writer-0-2",
+      "role": "test-writer",
+      "round": 0,
+      "status": "done",
+      "contextId": "61e0fec0-da09-4c2c-b554-49326be3710a",
+      "loopId": "081c4a6c-88d3-4a2a-abea-853ba3c46081"
+    },
+    {
+      "id": "builder-domain-0-3",
+      "role": "builder-domain",
+      "round": 0,
+      "status": "done",
+      "contextId": "892b9591-bf98-43b1-8867-b46a913f2103",
+      "loopId": "519f9699-5e9e-41f9-b3b4-a91c19998811"
+    },
+    {
+      "id": "builder-interface-0-4",
+      "role": "builder-interface",
+      "round": 0,
+      "status": "done",
+      "contextId": "e90ecfce-b6de-46dd-91b5-3b00776fd346",
+      "loopId": "0b6fad52-f334-4ae6-94c4-fff4878075ec"
+    },
+    {
+      "id": "builder-domain-1-5",
+      "role": "builder-domain",
+      "round": 1,
+      "status": "done",
+      "contextId": "4a01b2b6-8cb1-4a6d-86ec-003b8369f594",
+      "loopId": "3e5d3ebe-123f-4429-80f6-250f88e78fe9"
+    },
+    {
+      "id": "builder-interface-1-6",
+      "role": "builder-interface",
+      "round": 1,
+      "status": "done",
+      "contextId": "26ad6c9c-33ef-4c32-969e-8bcca8d8544a",
+      "loopId": "b03190a7-d6f4-46ed-bd62-d6de91fa16ff"
+    },
+    {
+      "id": "builder-domain-2-7",
+      "role": "builder-domain",
+      "round": 2,
+      "status": "done",
+      "contextId": "b1579e7f-5e5e-4b2d-8c41-c2f441ee1220",
+      "loopId": "70704c1f-95d9-4a2d-85cc-5eee02a3626e"
+    },
+    {
+      "id": "builder-interface-2-8",
+      "role": "builder-interface",
+      "round": 2,
+      "status": "done",
+      "contextId": "396c9ecf-5705-4895-ae17-1debb5ed9ee8",
+      "loopId": "6853285c-d5f0-4b65-8b8a-bd89c29e2aa1"
+    }
+  ],
+  "diagnostics": [
+    "ROUND 0\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\n\n> factory-output@1.0.0 test\n> npm run build && node --test tests/*.test.mjs\n\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\nTAP version 13\n# Subtest: usage error on missing command\nnot ok 1 - usage error on missing command\n  ---\n  duration_ms: 2.011334\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:8:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:10:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: usage error on unknown flag\nnot ok 2 - usage error on unknown flag\n  ---\n  duration_ms: 0.649625\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:15:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:17:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: usage error on duplicate flags\nnot ok 3 - usage error on duplicate flags\n  ---\n  duration_ms: 0.344667\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:22:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:24:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: io error on missing file\nnot ok 4 - io error on missing file\n  ---\n  duration_ms: 0.310375\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:29:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:31:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: successful execution with valid jsonl\nnot ok 5 - successful execution with valid jsonl\n  ---\n  duration_ms: 0.677292\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:43:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 0\n# fail 5\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 63.109375\n",
+    "ROUND 1\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\n\n> factory-output@1.0.0 test\n> npm run build && node --test tests/*.test.mjs\n\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\nTAP version 13\n# Subtest: usage error on missing command\nnot ok 1 - usage error on missing command\n  ---\n  duration_ms: 1.840375\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:8:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:10:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: usage error on unknown flag\nnot ok 2 - usage error on unknown flag\n  ---\n  duration_ms: 0.609042\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:15:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:17:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: usage error on duplicate flags\nnot ok 3 - usage error on duplicate flags\n  ---\n  duration_ms: 0.338166\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:22:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:24:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: io error on missing file\nnot ok 4 - io error on missing file\n  ---\n  duration_ms: 0.308458\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:29:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:31:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: successful execution with valid jsonl\nnot ok 5 - successful execution with valid jsonl\n  ---\n  duration_ms: 0.707125\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:43:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 0\n# fail 5\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.391708\n",
+    "ROUND 2\nTASK FAILURES:\n\nBUILD:\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\n\nTESTS:\n\n> factory-output@1.0.0 test\n> npm run build && node --test tests/*.test.mjs\n\n\n> factory-output@1.0.0 build\n> tsc -p tsconfig.json\n\nTAP version 13\n# Subtest: usage error on missing command\nnot ok 1 - usage error on missing command\n  ---\n  duration_ms: 1.755125\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:8:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:10:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: usage error on unknown flag\nnot ok 2 - usage error on unknown flag\n  ---\n  duration_ms: 0.604625\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:15:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:17:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: usage error on duplicate flags\nnot ok 3 - usage error on duplicate flags\n  ---\n  duration_ms: 0.334333\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:22:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 2\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 2\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:24:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: io error on missing file\nnot ok 4 - io error on missing file\n  ---\n  duration_ms: 0.304417\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:29:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 4\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:31:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: successful execution with valid jsonl\nnot ok 5 - successful execution with valid jsonl\n  ---\n  duration_ms: 0.693292\n  type: 'test'\n  location: '<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://<repo-root>/spec-foundry/out/live-sales-1/tests/acceptance.test.mjs:43:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 0\n# fail 5\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.136\n"
+  ],
+  "testSha256": "3cb723f4ffe3393c1139e27f26c540abb195128ce4aacdba4e4c6786d3268900"
+}

@@ -1,0 +1,2 @@
+{"runId":"f129c7d8-eef3-48d5-81cd-09f0f1259a50","time":"2026-10-30T09:36:47.455Z","actor":"operator","action":"factory.invoke","command":["npm","run","factory","--","docs/prep/practice/specs/02-sales-report.md","out/live-sales-1"],"note":"No mid-run human edits or nudges are supported."}
+{"time":"2026-10-30T09:37:09.696Z","actor":"operator","action":"practice.score","spec":"02"}
