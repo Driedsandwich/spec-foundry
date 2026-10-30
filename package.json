@@ -1,0 +1,26 @@
+{
+  "name": "spec-foundry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "description": "Entry for the NTP Novi Sad AI Hackathon by JigJoy (track: Software Factory), built on Mozaik.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.mjs",
+    "factory": "npm run build --silent && node dist/cli.js",
+    "score": "node scripts/score.mjs",
+    "trace": "node scripts/trace.mjs",
+    "human": "node scripts/human.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@mozaik-ai/core": "4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  }
+}
