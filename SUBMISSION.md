@@ -1,5 +1,7 @@
 # NTP Novi Sad AI Hackathon submission
 
+> **Not submitted.** Draft form text prepared during the event. The team submitted Evidence to Pilot (EINSTEIN track) instead; this file is kept as a record.
+
 Paste one version per field; copy only the text inside its block. Counts include spaces and internal newlines, but exclude headings and code fences. Short versions are at most 300 characters; full versions are at most 1,500. The track is selected at submission. Command fields are supporting text if the form has no separate command fields.
 
 ## Project name

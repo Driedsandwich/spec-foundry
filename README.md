@@ -1,5 +1,7 @@
 # Spec Foundry
 
+> **Status:** built during the NTP Novi Sad AI Hackathon by JigJoy (30–31 October 2026) for the Software Factory track, but **not submitted**. Each team could enter one project; this team entered [Evidence to Pilot](https://github.com/Driedsandwich/evidence-to-pilot) (EINSTEIN track). The live runs recorded in `runs/` are real and kept as evidence.
+
 One Markdown spec in; a small TypeScript CLI or HTTP API out. Five Mozaik agent roles plan, implement, test and arbitrate the project. A deterministic integrator builds it, runs tests and sends failures back for repair. One command runs the factory:
 
 ```sh
