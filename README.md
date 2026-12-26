@@ -261,3 +261,7 @@ The submission/demo changes were checked on Node **22.22.3**, consistent with `e
 ## Scope of work
 
 The application code, mock fixtures, scripts and tests were written during the NTP Novi Sad AI Hackathon on **30 October 2026**, after the event began. The repository's only pre-event content was **`docs/prep/`**, containing research notes and practice material prepared before the event. Those files were read and used without modification. Existing libraries and documented Mozaik APIs were used. See [NEXT_STEPS.md](NEXT_STEPS.md).
+
+## License
+
+[MIT License](LICENSE). The short passages quoted from other projects in `docs/prep/mozaik_reference.md` remain their authors’ work and are not covered.
